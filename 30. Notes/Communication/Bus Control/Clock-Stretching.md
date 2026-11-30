@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Clock Stretching은 장치가 공유 Clock을 LOW로 유지해 다음 비트 진
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/stretch.svg]]
+![[_Attachment/notes-diagrams/stretch.svg|1100]]
 
 Controller가 SCL 구동을 해제한 시점과 실제 SCL이 HIGH가 된 시점을 구분한다.
 Target의 LOW 유지가 끝나야 HIGH 구간이 시작된다.
@@ -36,8 +38,8 @@ SMBus 시간 제한을 일반 I2C 전체의 공통 Timeout으로 사용하지 �
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#6. Clock Stretching과 Clock 동기화|I2C]]
-- [[30. Notes/Protocol/Serial/SMBus#8. CLK LOW를 네 가지로 구분|SMBus 시간 제한]]
+- [[30. Notes/Protocol/Serial/I2C#Clock Stretching과 Clock 동기화|I2C]]
+- [[30. Notes/Protocol/Serial/SMBus#CLK LOW를 네 가지로 구분|SMBus 시간 제한]]
 - [[30. Notes/Communication/Bus Control/Arbitration|Arbitration]]
 - [[30. Notes/Communication/Bus Control/Bus-Recovery|Bus-Recovery]]
 

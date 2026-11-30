@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ tags:
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/ack.svg]]
+![[_Attachment/notes-diagrams/ack.svg|1100]]
 
 ACK와 NACK는 같은 9번째 Clock에서 SDA 수준으로 구분한다.
 HIGH는 Push-Pull 구동이 아니라 풀업과 출력 해제의 결과다.
@@ -38,8 +40,8 @@ NACK만 보고 모든 경우를 통신 실패로 집계하지 않는다.
 # 6. 관련 노트
 
 - [[30. Notes/Communication/Response/ACK|ACK]]
-- [[30. Notes/Protocol/Serial/I2C#4. ACK는 누가 보내는가?|I2C의 응답 구간]]
-- [[30. Notes/Protocol/Serial/SMBus#7. ACK/NACK는 구간별로 해석|SMBus의 응답 구간]]
+- [[30. Notes/Protocol/Serial/I2C#ACK는 누가 보내는가?|I2C의 응답 구간]]
+- [[30. Notes/Protocol/Serial/SMBus#ACK/NACK는 구간별로 해석|SMBus의 응답 구간]]
 
 # 7. 참고자료
 

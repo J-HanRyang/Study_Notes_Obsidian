@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ Critical Path는 주어진 타이밍 제약에서 Slack이 가장 작은 경로�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/timing.svg]]
+![[_Attachment/notes-diagrams/timing.svg|1100]]
 
 클록 출발 뒤 t_CQ, 조합논리·배선 지연을 거쳐 수신 입력에 데이터가 도착한다.
 다음 수신 에지 전 t_setup만큼 먼저 안정되어야 한다.

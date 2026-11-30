@@ -5,10 +5,8 @@ SystemVerilog와 UVM을 이용한 설계 검증 학습 프로젝트입니다.
 
 ## 시작 문서
 
-- [[30. Notes/UVM/00_UVM_Index|UVM 기초 교재]]: SystemVerilog 문법부터 Callback과 RAL까지의 설명과 예제
 - [[20_HW/Design_Verification/01_Sync_FIFO/README|01_Sync_FIFO 프로젝트]]: 첫 실습의 상태와 파일
 - [[20_HW/Design_Verification/00_Environment/README|실행 환경 확인]]: 로컬 SystemVerilog·UVM smoke test
-
 
 ## 프로젝트 구성 원칙
 

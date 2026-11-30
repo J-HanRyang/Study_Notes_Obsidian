@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ FAULT는 PMIC의 이상을 외부에 알리는 신호 또는 상태를 뜻하며
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg]]
+![[_Attachment/notes-diagrams/open-drain.svg|1100]]
 
 그림은 여러 PMIC가 Active-low Open-Drain FAULT#를 공유하는 경우에도 적용된다.
 각 NMOS의 LOW 구동 의도와 실제 공유선 전압을 따로 관찰한다.

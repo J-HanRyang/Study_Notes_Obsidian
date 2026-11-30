@@ -7,6 +7,7 @@ tags:
   - run
   - timeout
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -286,4 +287,5 @@ Drop은 즉시 $finish와 같은가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 7장 - Factory와 Utility Macro|UVM 기초 7장 - Factory와 Utility Macro]]
+- [[30. Notes/UVM/UVM 기초 9장 - Sequence와 Driver Handshake|UVM 기초 9장 - Sequence와 Driver Handshake]]

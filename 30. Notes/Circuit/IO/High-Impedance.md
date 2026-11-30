@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ High-Impedance 또는 High-Z는 출력단이 핀을 HIGH나 LOW로 적극적으�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg]]
+![[_Attachment/notes-diagrams/open-drain.svg|1100]]
 
 그림에서 NMOS가 OFF인 가지의 Drain은 선을 구동하지 않는다.
 핀 전압은 풀업과 다른 장치의 구동 및 누설·기생 성분으로 결정된다.

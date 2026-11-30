@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ APB는 주변장치 Register의 읽기·쓰기를 SETUP과 ACCESS 두 단계로 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/apb.svg]]
+![[_Attachment/notes-diagrams/apb.svg|1100]]
 
 각 열은 다음 상승 Edge 직전까지 유지되는 한 Cycle의 값이다.
 SETUP에서 PSEL=1·PENABLE=0, ACCESS에서 PENABLE=1이다.
@@ -102,4 +104,4 @@ PSLVERR 검사는 완료 조건과 함께 수행하며, PREADY=0인 동안의 �
 # 7. 참고자료
 
 - [Arm APB IHI 0024D](https://documentation-service.arm.com/static/60d5b505677cf7536a55c245)
-- [[40_PDF/AMBA/APB_GPIO_Complete_Workbook.pdf|기존 학습 PDF]]
+- [[40_PDF/AMBA/APB_GPIO_Complete_Workbook.pdf|관련 PDF]]

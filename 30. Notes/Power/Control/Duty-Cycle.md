@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Duty Cycle은 한 주기 중 지정한 ON 상태의 시간 비율 D=t_ON/T다.
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/pwm.svg]]
+![[_Attachment/notes-diagrams/pwm.svg|1100]]
 
 동일한 주기 T에서 HIGH 폭이 다른 두 PWM을 비교한다.
 어느 신호의 어떤 상태를 ON으로 정의했는지 먼저 정한다.

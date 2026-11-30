@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ MOSFET Small-Signal Model은 DC 동작점 주변의 작은 전압·전류 변화
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/small-signal.svg]]
+![[_Attachment/notes-diagrams/small-signal.svg|1100]]
 
 그림은 Body effect와 기생 capacitance를 생략한 저주파 포화 모델이다.
 Drain-Source 사이에 g_m·v_gs 종속 전류원과 r_o를 병렬로 두고 Gate DC 입력 전류는 0으로 근사한다.

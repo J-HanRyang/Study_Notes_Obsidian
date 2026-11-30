@@ -6,6 +6,7 @@ tags:
   - randc
   - seed
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -420,4 +421,5 @@ Seed를 남기는 이유는?
 
 # 8. 관련 노트
 
-[목차](<../UVM/00_UVM_Index.md>)
+- [[30. Notes/SystemVerilog/UVM 기초 2장 - 데이터 구조와 프로세스 통신|UVM 기초 2장 - 데이터 구조와 프로세스 통신]]
+- [[30. Notes/SystemVerilog/UVM 기초 4장 - Interface와 Simulation Timing|UVM 기초 4장 - Interface와 Simulation Timing]]

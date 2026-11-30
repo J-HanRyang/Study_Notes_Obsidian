@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Loop Stability는 피드백 루프가 외란 뒤에 발산·지속 진동 없이
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/stability.svg]]
+![[_Attachment/notes-diagrams/stability.svg|1100]]
 
 그림은 안정성 경향을 비교하는 정규화된 응답 예시다.
 작은 감쇠는 큰 Overshoot와 Ringing으로 이어질 수 있지만 이 그림에서 특정 위상 여유를 역산할 수는 없다.

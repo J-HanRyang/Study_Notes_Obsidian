@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ VR Controller는 목표 전압과 감지값을 비교하고 PWM·Phase를 조절
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/vr.svg]]
+![[_Attachment/notes-diagrams/vr.svg|1100]]
 
 명령은 목표값을 바꾸고 피드백은 현재 출력을 알려 준다.
 Controller가 전력단을 제어하는 경로와 출력에서 되돌아오는 감지 경로를 분리해 읽는다.

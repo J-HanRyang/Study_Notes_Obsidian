@@ -6,6 +6,7 @@ tags:
   - topology
   - timeout
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -281,4 +282,5 @@ LOW 설정에서 HIGH info는 출력되는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 12장 - Monitor와 Scoreboard|UVM 기초 12장 - Monitor와 Scoreboard]]
+- [[30. Notes/UVM/UVM 기초 14장 - Coverage와 Assertion|UVM 기초 14장 - Coverage와 Assertion]]

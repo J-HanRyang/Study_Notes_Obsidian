@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ I2C Bus Busy는 START 이후 STOP까지 버스가 사용 중인 상태를 뜻한
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/bus-conditions.svg]]
+![[_Attachment/notes-diagrams/bus-conditions.svg|1100]]
 
 전송 중에도 SCL과 SDA가 동시에 HIGH일 수 있다.
 Idle 여부는 두 선의 순간값뿐 아니라 START·STOP 이력과 적용 규격의 시간 조건으로 판단한다.
@@ -36,8 +38,8 @@ Idle 여부는 두 선의 순간값뿐 아니라 START·STOP 이력과 적용 �
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#8. Bus Busy와 tBUF|I2C의 Bus Busy]]
-- [[30. Notes/Protocol/Serial/SMBus#8. CLK LOW를 네 가지로 구분|SMBus의 시간 조건]]
+- [[30. Notes/Protocol/Serial/I2C#Bus Busy와 tBUF|I2C의 Bus Busy]]
+- [[30. Notes/Protocol/Serial/SMBus#CLK LOW를 네 가지로 구분|SMBus의 시간 조건]]
 - [[30. Notes/Communication/Bus Control/Arbitration|Arbitration]]
 - [[30. Notes/Communication/Bus Control/Bus-Recovery|Bus-Recovery]]
 

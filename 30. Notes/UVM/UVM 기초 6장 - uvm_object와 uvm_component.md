@@ -6,6 +6,7 @@ tags:
   - constructor
   - phase
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -384,4 +385,5 @@ Sequence body는 언제 실행되는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 5장 - UVM 개요와 전체 구조|UVM 기초 5장 - UVM 개요와 전체 구조]]
+- [[30. Notes/UVM/UVM 기초 7장 - Factory와 Utility Macro|UVM 기초 7장 - Factory와 Utility Macro]]

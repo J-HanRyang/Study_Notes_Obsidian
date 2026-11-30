@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Arbitration은 여러 송신자가 공유 자원을 동시에 요청할 때 사�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/arbitration.svg]]
+![[_Attachment/notes-diagrams/arbitration.svg|1100]]
 
 그림은 I2C·SMBus의 LOW 우선 비트 중재다.
 1을 보내려고 해제한 A가 실제 0을 읽는 첫 비트에서 패배한다.
@@ -37,7 +39,7 @@ A=101, B=100이면 첫 두 비트가 같고 세 번째에서 A가 패배한다.
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#7. Arbitration: 처음 다른 비트에서 결정|I2C 중재]]
+- [[30. Notes/Protocol/Serial/I2C#Arbitration: 처음 다른 비트에서 결정|I2C 중재]]
 - [[30. Notes/Communication/Bus Control/Clock-Synchronization|Clock Synchronization]]
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Communication/Bus Control/Bus-Recovery|Bus-Recovery]]

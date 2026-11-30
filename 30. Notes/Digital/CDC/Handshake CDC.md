@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Handshake CDC는 송신 요청과 수신 확인을 동기화해 한 건의 데�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/handshake.svg]]
+![[_Attachment/notes-diagrams/handshake.svg|1100]]
 
 4-phase 예에서 REQ 상승, ACK 상승, REQ 하강, ACK 하강을 순서대로 처리한다.
 제어만 각각 동기화하고 데이터는 캡처가 끝날 때까지 안정되게 유지한다.

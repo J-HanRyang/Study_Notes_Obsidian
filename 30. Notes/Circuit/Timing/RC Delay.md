@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ RC Delay는 유한한 저항을 통해 capacitance를 충전·방전할 때 전�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/rc.svg]]
+![[_Attachment/notes-diagrams/rc.svg|1100]]
 
 위쪽은 직렬 R과 접지된 C의 1차 회로이고 아래쪽은 단위 입력 스텝에 대한 Vout이다.
 τ=RC에서 63.2%, 약 0.693τ에서 50%에 도달한다.

@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ CDC는 서로 다른 클록 도메인 사이로 신호나 데이터를 전달하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/cdc.svg]]
+![[_Attachment/notes-diagrams/cdc.svg|1100]]
 
 수신 클록으로 동작하는 FF 두 개를 직렬로 연결한 단일 비트 동기화 예다.
 긴 상태 신호에 적합하며 모든 CDC를 이 구조로 해결하지는 않는다.

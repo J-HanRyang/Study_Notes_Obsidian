@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ NOR는 OR 결과를 반전하며 모든 입력이 LOW일 때만 HIGH를 출력�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/nor.svg]]
+![[_Attachment/notes-diagrams/nor.svg|1100]]
 
 2입력 CMOS NOR의 위쪽 PMOS는 직렬이고 아래쪽 NMOS는 병렬이다.
 입력 하나만 HIGH여도 출력에서 GND로 가는 경로가 생긴다.

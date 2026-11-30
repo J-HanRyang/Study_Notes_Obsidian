@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Hysteresis는 입력이 상승할 때와 하강할 때 다른 전환 문턱을 �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/hysteresis.svg]]
+![[_Attachment/notes-diagrams/hysteresis.svg|1100]]
 
 상승 문턱 V_H와 하강 문턱 V_L 사이에서는 직전 상태를 유지한다.
 그림의 HIGH 출력은 상한을 넘으면 주장되고 하한 아래에서 해제되는 판정 예다.

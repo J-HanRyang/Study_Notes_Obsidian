@@ -8,6 +8,7 @@ tags:
   - monitor
   - scoreboard
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -369,4 +370,5 @@ Scoreboard의 예상값은 어디서 오는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/SystemVerilog/UVM 기초 4장 - Interface와 Simulation Timing|UVM 기초 4장 - Interface와 Simulation Timing]]
+- [[30. Notes/UVM/UVM 기초 6장 - uvm_object와 uvm_component|UVM 기초 6장 - uvm_object와 uvm_component]]

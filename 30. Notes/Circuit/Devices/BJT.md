@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ BJT는 Base·Collector·Emitter 세 단자를 사용하며 Base-Emitter 바이�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/bjt.svg]]
+![[_Attachment/notes-diagrams/bjt.svg|1100]]
 
 그림은 NPN Low-side 스위치다.
 VCC에서 R_C와 Collector를 거쳐 Emitter·GND로 전류가 흐르며 Base에는 R_B로 전류를 제한한다.

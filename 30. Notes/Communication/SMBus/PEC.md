@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ PEC는 SMBus 전송 바이트들로 CRC-8을 계산해 붙이는 Packet Error Co
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/pec.svg]]
+![[_Attachment/notes-diagrams/pec.svg|1100]]
 
 주소 바이트와 Cmd·데이터는 계산에 들어가고 START·STOP·ACK 비트는 제외된다.
 결합 Read는 Sr 뒤 Read 주소까지 포함해 누적한다.
@@ -37,7 +39,7 @@ PEC가 붙은 Read는 마지막 데이터에도 ACK하고 PEC 뒤에 NACK한다.
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/SMBus#6. PEC를 붙이면 달라지는 것|PEC 형식과 입력 순서]]
+- [[30. Notes/Protocol/Serial/SMBus#PEC를 붙이면 달라지는 것|PEC 형식과 입력 순서]]
 - [[30. Notes/Communication/SMBus/ARP|ARP]]
 - [[30. Notes/Communication/SMBus/UDID|UDID]]
 

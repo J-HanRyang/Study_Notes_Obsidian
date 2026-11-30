@@ -6,6 +6,7 @@ tags:
   - inheritance
   - polymorphism
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -342,4 +343,4 @@ a = new(); b = a; 이후 객체는 몇 개인가?
 
 # 8. 관련 노트
 
-[목차](<../UVM/00_UVM_Index.md>)
+- [[30. Notes/SystemVerilog/UVM 기초 2장 - 데이터 구조와 프로세스 통신|UVM 기초 2장 - 데이터 구조와 프로세스 통신]]

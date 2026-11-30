@@ -3,6 +3,8 @@ type: term
 domain: SystemVerilog
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ SystemVerilog Package는 공유 타입·상수·함수·클래스 선언을 이�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/package.svg]]
+![[_Attachment/notes-diagrams/package.svg|1100]]
 
 Common package의 타입을 Main/Sub package가 함께 참조한다.
 Package 정의를 먼저 컴파일하고 사용자 package·module을 뒤에 컴파일한다.
@@ -122,7 +124,8 @@ import는 이름 조회 범위를 지정하고 include는 소스 텍스트를 �
 
 # 6. 관련 노트
 
-[[30. Notes/00_Notes_Index|전체 목차]]
+- [[30. Notes/SystemVerilog/UVM 기초 1장 - 객체지향 문법|객체·타입과 Handle]]
+- [[30. Notes/UVM/UVM 기초 10장 - Config DB와 Virtual Interface|Config DB와 Virtual Interface]]
 
 # 7. 참고자료
 

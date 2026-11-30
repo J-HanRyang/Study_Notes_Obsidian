@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ tags:
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/ack.svg]]
+![[_Attachment/notes-diagrams/ack.svg|1100]]
 
 앞의 8개 Clock은 송신자가 Data를 보내고 9번째는 수신자가 응답한다.
 Read 데이터에서는 Target이 송신자이고 Controller가 ACK를 보낸다.
@@ -37,8 +39,8 @@ Target 주소와 Write 데이터의 ACK는 Target이, Read 중간 바이트의 A
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#4. ACK는 누가 보내는가?|I2C의 ACK 주체]]
-- [[30. Notes/Protocol/Serial/SMBus#7. ACK/NACK는 구간별로 해석|SMBus의 ACK 해석]]
+- [[30. Notes/Protocol/Serial/I2C#ACK는 누가 보내는가?|I2C의 ACK 주체]]
+- [[30. Notes/Protocol/Serial/SMBus#ACK/NACK는 구간별로 해석|SMBus의 ACK 해석]]
 - [[30. Notes/Communication/Response/NACK|NACK]]
 
 # 7. 참고자료

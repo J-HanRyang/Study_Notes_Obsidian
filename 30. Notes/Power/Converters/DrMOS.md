@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ DrMOS는 Gate Driver와 High-side·Low-side MOSFET을 묶어 동기식 전력단
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/drmos.svg]]
+![[_Attachment/notes-diagrams/drmos.svg|1100]]
 
 PWM은 Driver로 들어가는 제어 입력이며 전력은 Vin에서 두 MOSFET의 중간 SW와 L을 통해 출력으로 흐른다.
 High-side와 Low-side의 Gate는 Driver의 별도 경로로 구동된다.

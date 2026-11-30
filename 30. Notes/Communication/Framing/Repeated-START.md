@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Repeated START는 STOP으로 버스를 놓지 않고 다시 START 조건을 만�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/read-word.svg]]
+![[_Attachment/notes-diagrams/read-word.svg|1100]]
 
 명령·포인터를 Write한 뒤 Sr와 Read 주소를 보내는 결합 전송을 표시했다.
 Sr 뒤에는 주소와 R/W를 다시 보낸다.
@@ -37,8 +39,8 @@ Read 주소 바이트와 응답 구간이 새로 필요하다.
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#5. Register 읽기 예시|Register Read]]
-- [[30. Notes/Protocol/Serial/SMBus#4. 대표 전송을 먼저 읽기|Read Word]]
+- [[30. Notes/Protocol/Serial/I2C#Register 읽기 예시|Register Read]]
+- [[30. Notes/Protocol/Serial/SMBus#대표 전송을 먼저 읽기|Read Word]]
 - [[30. Notes/Communication/Framing/Transaction|Transaction]]
 
 # 7. 참고자료

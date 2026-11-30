@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Ripple은 정상 동작의 평균 전압·전류에 겹치는 주기적인 변�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/ripple.svg]]
+![[_Attachment/notes-diagrams/ripple.svg|1100]]
 
 그림의 평균선 위아래 변동에서 최고점과 최저점 차이가 peak-to-peak Ripple이다.
 정상상태에서 반복되는 구간을 골라 측정한다.

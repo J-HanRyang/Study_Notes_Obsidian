@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ UDID는 SMBus ARP에서 장치 식별에 사용하는 128-bit Unique Device Iden
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/arp.svg]]
+![[_Attachment/notes-diagrams/arp.svg|1100]]
 
 ARP Master는 UDID를 읽어 통신 주소와 연결한다.
 UDID와 7-bit 주소는 길이·수명·용도가 서로 다르다.
@@ -37,7 +39,7 @@ UDID 전체를 단순한 7-bit 주소 확장으로 보지 않는다.
 # 6. 관련 노트
 
 - [[30. Notes/Communication/SMBus/ARP|ARP]]
-- [[30. Notes/Protocol/Serial/SMBus#10. ARP, ARA, Host Notify|주소와 장치 식별]]
+- [[30. Notes/Protocol/Serial/SMBus#ARP, ARA, Host Notify|주소와 장치 식별]]
 - [[30. Notes/Communication/SMBus/PEC|PEC]]
 
 # 7. 참고자료

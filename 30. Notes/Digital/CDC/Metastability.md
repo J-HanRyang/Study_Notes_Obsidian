@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Metastability는 FF가 입력 타이밍 조건을 만족하지 못해 출력이 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/cdc.svg]]
+![[_Attachment/notes-diagrams/cdc.svg|1100]]
 
 첫 FF에 발생할 수 있는 불안정성이 다음 단계까지 전파될 확률을 낮추기 위해 안정화 시간을 확보한다.
 소비 로직은 마지막 FF의 출력을 사용한다.

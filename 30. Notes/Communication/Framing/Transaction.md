@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Transaction은 요청을 시작해 전송·응답·종료를 묶어 해석하는
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/read-word.svg]]
+![[_Attachment/notes-diagrams/read-word.svg|1100]]
 
 그림의 SMBus Read Word는 명령 쓰기와 Sr 뒤 읽기를 한 결합 Transaction으로 다룬다.
 각 주소·데이터 바이트와 ACK는 그 안의 구성 요소다.
@@ -36,8 +38,8 @@ UVM item 한 개가 반드시 바이트 하나 또는 전체 Transaction 하나�
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#5. Register 읽기 예시|I2C Read]]
-- [[30. Notes/Protocol/Serial/SMBus#4. 대표 전송을 먼저 읽기|SMBus Read]]
+- [[30. Notes/Protocol/Serial/I2C#Register 읽기 예시|I2C Read]]
+- [[30. Notes/Protocol/Serial/SMBus#대표 전송을 먼저 읽기|SMBus Read]]
 - [[30. Notes/Communication/Framing/Repeated-START|Repeated-START]]
 
 # 7. 참고자료

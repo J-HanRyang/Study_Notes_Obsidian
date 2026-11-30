@@ -3,44 +3,43 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
 
 SVID는 Intel 프로세서가 VR에 VID·전력 상태를 요청하고 Register 및 응답을 읽는 직렬 전압 제어 인터페이스다.
+여기서는 Rev.1.7의 Frame·명령·응답을 설명한다.
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/svid.svg]]
+![[_Attachment/notes-diagrams/svid.svg|1100]]
 
 CPU가 VCLK를 제공하고 VDIO는 요청·응답 구간에 따라 구동 주체가 바뀐다.
 ALERT#는 별도의 공유 알림선이며 누가 원인을 만들었는지는 상태 읽기로 확인한다.
 
 # 3. 동작과 사용
 
-> [!info] 판본별 학습 범위
-> 아래 판본·제품 의존 동작은 기존 학습 메모를 보존한 부분이다.
-> 공통 구조 설명과 구분하고 실제 판본 원문과 DUT 명세를 대조해 적용한다.
-
-## 1. 신호와 주소
+## 신호와 주소
 
 - Intel SVID는 CPU가 VR에 목표 전압을 요청하고 상태를 읽는 직렬 인터페이스다.
 - CPU가 VCLK를 제공하고 요청 시 CPU가, 응답 시 선택된 VR이 공유 VDIO를 구동한다.
 - Turnaround 동안 송신자가 선을 해제해 다음 송신자가 구동권을 넘겨받는다.
-- 학습한 프레임에서는 4비트 주소로 논리적 VR 대상을 고르며 한 칩이 여러 레일 주소를 사용할 수 있다.
+- 4비트 주소로 논리적 VR 대상을 고르며 한 칩이 여러 레일 주소를 사용할 수 있다.
 
-## 2. 전압 요청과 알림
+## 전압 요청과 알림
 
 - SetVID는 요청에 담긴 VID를 목표로 사용하고 SetWP는 대상에 미리 저장한 Working Point의 VID를 선택한다.
 - CPU는 명령 응답을 확인한 뒤 전압 전환 완료 등 상태 변화가 보고되면 GetReg로 Status1을 읽는다.
 - 여러 VR이 ALERT#를 공유하면 한 VR이 해제한 뒤에도 다른 VR이 LOW를 유지할 수 있다.
 
-## 3. 응답과 판본
+## 응답과 명령 코드
 
 - All-Call에서는 여러 대상의 응답이 open-drain 선에서 비트별로 합쳐질 수 있다.
-- Rev 1.7 학습 예시에서 두 대상이 각각 10과 01을 구동하면 CPU는 00을 관찰하므로 응답만으로 각 대상 결과를 복원할 수 없다.
-- 학습 때 대조한 명령표에서 00h는 Rev 1.7의 확장 명령이고 Rev 1.9에서는 Reserved로 표시된다.
-- 명령 지원 여부와 샘플링 에지는 대상 판본과 송수신 방향을 함께 보고 해석한다.
+- 두 대상이 각각 10과 01을 구동하면 CPU는 00을 관찰하므로 응답만으로 각 대상 결과를 복원할 수 없다.
+- 이 노트의 00h는 확장 명령이며 확장 인덱스와 데이터를 추가로 전달한다.
+- CPU→VR 요청과 VR→CPU 응답은 같은 VDIO를 사용하므로 Turnaround에서 이전 송신자가 선을 해제해야 한다.
 
 ## 명령과 응답을 분리해 읽기
 
@@ -57,8 +56,7 @@ VID 값은 실제 단위 전압으로 환산하고, 응답 성공과 출력 안�
 
 ## Rev.1.7 명령과 Payload
 
-다음 표는 보유한 Rev.1.7 해설 PDF의 §5를 기준으로 연결한 학습 요약이다.
-후속판에서 Reserved로 바뀌는 코드를 그대로 적용하지 않는다.
+명령 코드는 5비트이고 Payload는 VID·전력 상태·Register 인덱스 등 명령에 따라 의미가 달라진다.
 
 | 코드 | 명령 | Payload와 목적 |
 |---|---|---|
@@ -88,7 +86,7 @@ VID 값은 실제 단위 전압으로 환산하고, 응답 성공과 출력 안�
 
 ## Rev.1.7 응답과 공유선 합성
 
-| ACK[1:0] | 학습 자료의 해석 | 확인할 것 |
+| ACK[1:0] | 의미 | 결과 해석 |
 |---|---|---|
 | 10b | 수락 | 선택된 Rail의 명령 효과 |
 | 01b | NAK | Frame·Parity 오류 등, 해당 명령 미실행 |
@@ -106,9 +104,9 @@ ALERT#가 LOW이면 대상 VR의 Status를 읽고 원인을 처리하며 다른 
 
 # 5. 헷갈리는 점
 
-Rev 1.7 학습 표와 Rev 1.9 명령표의 00h 의미를 섞지 않는다.
-응답 코드와 샘플링 Edge는 방향·판본 조건을 함께 읽는다.
-아래 All-Call·명령표는 보유 Rev.1.7 해설의 학습 범위이며 후속판 적용 전 원문과 대조한다.
+SetVID의 ACK는 요청 수락이며 전압 Settled는 이후의 출력 상태다.
+11b는 대상 부재뿐 아니라 미지원·Busy 등의 거절에서도 나올 수 있으므로 주소·명령·상태를 나누어 해석한다.
+All-Call의 혼합 응답 00b를 모든 Rail의 실패로 단정하면 이미 명령을 실행한 Rail을 놓친다.
 
 # 6. 관련 노트
 
@@ -116,11 +114,7 @@ Rev 1.7 학습 표와 Rev 1.9 명령표의 00h 의미를 섞지 않는다.
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Protocol/Power Management/PMBus|PMBus]]
 - [[30. Notes/Power/Control/VR Controller|VR Controller]]
-- [[30. Notes/Protocol/00_Protocol_Index|프로토콜 목차와 비교]]
 
 # 7. 참고자료
 
-- [[40_PDF/Power Management/SVID_Rev1_7_Protocol_Notes.pdf|기존 학습 PDF]]
-
-그림은 개념을 설명하기 위해 새로 작성했다.
-기존 학습 PDF와 공개 원문 규격은 근거의 성격이 다르다.
+- [[40_PDF/Power Management/SVID_Rev1_7_Protocol_Notes.pdf|관련 PDF]]

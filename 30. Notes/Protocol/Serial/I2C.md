@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,19 +13,19 @@ I2C는 SCL과 SDA를 여러 장치가 공유하며 주소로 대상을 선택하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg]]
+![[_Attachment/notes-diagrams/open-drain.svg|1100]]
 
 SCL과 SDA에 각각 이 Open-Drain 공유선 구조를 적용한다.
 한 장치가 LOW를 구동하면 다른 장치가 해제해도 실제 선은 LOW다.
 주소·데이터·ACK의 구동 주체가 시간에 따라 바뀐다.
 
-![[_Attachment/notes-diagrams/read-word.svg]]
+![[_Attachment/notes-diagrams/read-word.svg|1100]]
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
 
 # 3. 동작과 사용
 
-## 1. 전체 구조
+## 전체 구조
 
 - I2C는 두 신호선을 여러 장치가 공유하며 데이터를 주고받는 버스다.
 - **SCL:** Controller가 기본 Clock을 생성하는 선이다.
@@ -35,15 +37,12 @@ SCL과 SDA에 각각 이 Open-Drain 공유선 구조를 적용한다.
 - 이 노트는 기본적인 **7-bit 주소, Standard/Fast/Fast-mode Plus 공유 버스**를 중심으로 다룬다.
 - 10-bit 주소와 Hs/UFm의 세부 동작은 별도 범위다.
 
-```text
-VDD ── Rp_SCL ── SCL ── Controller / Target들의 SCL 핀
-VDD ── Rp_SDA ── SDA ── Controller / Target들의 SDA 핀
+![[_Attachment/notes-diagrams/i2c-topology.svg|1100]]
 
-SCL/SDA 각각 풀업 1개가 기본 개념이며,
-보드 여러 개의 풀업이 병렬 연결되면 합성 저항을 계산한다.
-```
+SCL과 SDA에는 각각 풀업이 연결된다.
+여러 보드의 풀업이 병렬이면 합성 저항으로 전류와 상승 시간을 계산한다.
 
-## 2. Open-Drain이 핵심인 이유
+## Open-Drain이 핵심인 이유
 
 - LOW 구동과 출력 해제의 기본 뜻은 [[30. Notes/Circuit/IO/Open-Drain|Open-Drain]]에서 확인한다.
 - I2C에서 한 장치가 1을 보내려고 선을 놓아도 다른 장치가 LOW를 유지하면 실제 버스는 0이다.
@@ -52,7 +51,7 @@ SCL/SDA 각각 풀업 1개가 기본 개념이며,
 
 - [[30. Notes/Circuit/IO/Push-Pull|Push-Pull]]처럼 서로 다른 HIGH/LOW를 강제로 구동하지 않아 공유가 가능하다.
 
-## 3. START, STOP, 데이터
+## START, STOP, 데이터
 
 | 조건 | SCL | SDA 변화 |
 |---|---|---|
@@ -61,17 +60,15 @@ SCL/SDA 각각 풀업 1개가 기본 개념이며,
 | Repeated START: Sr | HIGH | STOP 없이 다시 START 조건 생성 |
 | 일반 데이터 비트 | HIGH인 동안 안정 | LOW 구간에서 다음 비트 준비 |
 
-```text
-START            데이터 비트              STOP
-SCL: ─────       __/‾‾‾\__               ─────
-SDA: ‾‾\__       ---안정---               __/‾‾
-```
+![[_Attachment/notes-diagrams/i2c-wave.svg|1100]]
+
+데이터 비트는 SCL HIGH 동안 안정하고 START·STOP은 SCL HIGH에서 SDA가 전환하는 조건이다.
 
 - 한 바이트는 MSB부터 8비트이고, 뒤에 9번째 ACK/NACK Clock이 붙는다.
 - SCL HIGH에서 데이터가 유효하다는 규칙과 내부 수신기가 어느 순간 샘플링하는지는 구분한다.
 - Setup/Hold와 HIGH/LOW 최소 시간은 모두 만족해야 한다.
 
-## 4. ACK는 누가 보내는가?
+## ACK는 누가 보내는가?
 
 - [[30. Notes/Communication/Response/ACK|ACK]]와 [[30. Notes/Communication/Response/NACK|NACK]]의 기본 뜻은 용어 노트에서 확인한다.
 - 이 절에서는 전송 구간마다 누가 응답하는지를 구분한다.
@@ -91,7 +88,7 @@ SDA: ‾‾\__       ---안정---               __/‾‾
 - [[30. Notes/Communication/Response/ACK|ACK]]
 - [[30. Notes/Communication/Response/NACK|NACK]]
 
-## 5. Register 읽기 예시
+## Register 읽기 예시
 
 - 7-bit 주소 `0x50`, 내부 Register 주소 `0x10`을 선택하고 한 바이트를 읽는 장치를 가정한다.
 - **Register 주소의 길이와 동작은 장치가 정의하며 I2C 공통 규칙은 아니다.**
@@ -111,7 +108,7 @@ S | 0xA0 | A_T | 0x10 | A_T | Sr | 0xA1 | A_T | DATA | N_C | P
 - 마지막 NACK는 STOP 자체가 아니다.
 - Target이 SDA를 놓은 뒤 Controller는 적절한 LOW 구간을 거쳐 STOP 조건을 만든다.
 
-## 6. Clock Stretching과 Clock 동기화
+## Clock Stretching과 Clock 동기화
 
 ### Target이 기다리게 하는 경우
 
@@ -121,11 +118,11 @@ S | 0xA0 | A_T | 0x10 | A_T | Sr | 0xA1 | A_T | DATA | N_C | P
 
 ### 여러 Controller가 동시에 Clock을 만드는 경우
 
-```text
-LOW 시작 → 각자 LOW 시간 계산 → 준비된 Controller부터 SCL 해제
-         → 모두 해제하면 실제 SCL HIGH
-         → 가장 먼저 HIGH 시간을 끝낸 Controller가 다시 LOW
-```
+1. 각 Controller가 SCL을 LOW로 구동하고 자신의 LOW 시간을 센다.
+2. 준비된 Controller부터 해제하지만 모두 해제해야 실제 SCL이 HIGH가 된다.
+3. 가장 먼저 HIGH 시간을 마친 Controller가 다음 LOW를 시작한다.
+
+![[_Attachment/notes-diagrams/stretch.svg|1100]]
 
 - 결과적으로 LOW는 가장 긴 LOW 시간, HIGH는 가장 짧은 HIGH 시간의 영향을 받는다.
 - Duty가 50%일 필요는 없지만 타이밍 조건은 지켜야 한다.
@@ -133,18 +130,15 @@ LOW 시작 → 각자 LOW 시간 계산 → 준비된 Controller부터 SCL 해�
 - [[30. Notes/Communication/Bus Control/Clock-Stretching|Stretching]]은 대기 연장이고,
 - [[30. Notes/Communication/Bus Control/Clock-Synchronization|Synchronization]]은 여러 Clock의 정렬이다.
 
-## 7. Arbitration: 처음 다른 비트에서 결정
+## Arbitration: 처음 다른 비트에서 결정
 
 - 동시에 시작한 Controller들은 SCL이 HIGH일 때 자신이 보낸 비트와 실제 SDA를 비교한다.
 - **1을 의도했는데 0을 읽은 Controller가 중재에서 패배한다.**
 
-```text
-비트 위치       1  2  3  4
-Controller A    1  0  1  0
-Controller B    1  0  0  1
-실제 SDA        1  0  0  ...
-                      ↑ A가 패배하고 SDA 구동 중단
-```
+![[_Attachment/notes-diagrams/arbitration.svg|1100]]
+
+A와 B가 처음 다른 세 번째 비트에서 A가 1을 의도했지만 실제 0을 읽어 패배한다.
+이후 SDA는 승자의 전송을 따른다.
 
 - 전체 0의 개수나 단순한 Clock 속도로 승자를 정하지 않는다.
 - 주소가 같으면 데이터 쪽까지 비교가 이어질 수 있다.
@@ -164,7 +158,7 @@ Controller B    1  0  0  1
 - **정상 동시 시작 중재와, Busy 중 잘못 끼어드는 동작을 구분한다.**
 - [[30. Notes/Communication/Bus Control/Arbitration|중재의 정의와 예시]]
 
-## 8. Bus Busy와 tBUF
+## Bus Busy와 tBUF
 
 - I2C의 기본 상태 판단은 START와 STOP의 이력을 사용한다.
 - 데이터 1을 보내는 도중에도 SCL/SDA가 모두 HIGH일 수 있으므로, HIGH-HIGH만 보고 전송을 시작하지 않는다.
@@ -182,7 +176,7 @@ Controller B    1  0  0  1
 - [[30. Notes/Communication/Bus Control/Bus-Busy|Bus Busy]]
 - [[30. Notes/Communication/Bus Control/tBUF|tBUF]]
 
-## 9. 충돌과 Bus Hang을 구분
+## 충돌과 Bus Hang을 구분
 
 | 상황 | 버스에서 보이는 것 | 대응 방향 |
 |---|---|---|
@@ -198,7 +192,7 @@ Controller B    1  0  0  1
 - **9번이면 항상 해결된다는 보장은 없다.**
 - [[30. Notes/Communication/Bus Control/Bus-Recovery|Bus Recovery]]
 
-## 10. 풀업과 데이터 검사
+## 풀업과 데이터 검사
 
 - 풀업 저항이 작으면 LOW일 때 Sink 전류가 커지고, 크면 상승이 느려진다.
 - 버스 정전용량 $C_b$와 상승 시간 제한을 함께 본다.
@@ -236,12 +230,8 @@ I2C는 장치 내부 Register 폭과 자동 증가 정책까지 공통으로 정
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Protocol/Power Management/PMBus|PMBus]]
 - [[30. Notes/Power/Control/VR Controller|VR Controller]]
-- [[30. Notes/Protocol/00_Protocol_Index|프로토콜 목차와 비교]]
 
 # 7. 참고자료
 
 - [NXP UM10204 Rev 7.0](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
-- [[40_PDF/I2C-SMBus/I2C_학습자료.pdf|기존 학습 PDF]]
-
-그림은 개념을 설명하기 위해 새로 작성했다.
-기존 학습 PDF와 공개 원문 규격은 근거의 성격이 다르다.
+- [[40_PDF/I2C-SMBus/I2C_학습자료.pdf|관련 PDF]]

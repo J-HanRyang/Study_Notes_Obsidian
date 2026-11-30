@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Current Mirror는 기준 가지에서 만든 바이어스 전압을 공유해 �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/mirror.svg]]
+![[_Attachment/notes-diagrams/mirror.svg|1100]]
 
 M1의 Gate와 Drain을 묶은 Diode-connected 구조가 I_REF에 맞는 V_GS를 만든다.
 M1과 M2의 Source와 Gate는 각각 공유하고 M2 Drain이 출력 전류를 Sink한다.

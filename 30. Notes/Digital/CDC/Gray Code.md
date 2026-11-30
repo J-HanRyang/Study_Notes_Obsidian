@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Gray Code는 연속한 코드 사이에서 한 비트만 바뀌도록 값을 표
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/gray.svg]]
+![[_Attachment/notes-diagrams/gray.svg|1100]]
 
 한 칸씩 증가하는 Binary 포인터와 대응 Gray 포인터의 변화 비트를 비교한다.
 송신 측에서 Gray 값을 Register에 저장한 뒤 수신 측으로 동기화한다.

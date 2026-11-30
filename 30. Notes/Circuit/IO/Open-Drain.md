@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Open-Drain은 출력 트랜지스터로 LOW를 구동하고 HIGH는 출력 해�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg]]
+![[_Attachment/notes-diagrams/open-drain.svg|1100]]
 
 두 NMOS의 Drain이 한 선에 연결되어 있다.
 어느 한 소자라도 켜지면 선은 LOW이고 둘 다 꺼져야 R_P를 통해 HIGH로 올라간다.

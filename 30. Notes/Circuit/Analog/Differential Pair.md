@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Differential Pair는 두 입력 전압의 차이를 두 가지 전류의 차이�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/diffpair.svg]]
+![[_Attachment/notes-diagrams/diffpair.svg|1100]]
 
 두 NMOS의 Source가 Tail current source에 함께 연결된다.
 그림은 구조를 먼저 읽기 위한 저항 부하 예이며 Active load를 사용한 구성은 별도 구현이다.

@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Setup/Hold Time은 FF 입력이 샘플링 에지 전후로 안정되어야 하�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/timing.svg]]
+![[_Attachment/notes-diagrams/timing.svg|1100]]
 
 Setup은 캡처 에지 이전의 안정 구간이고 Hold는 이후의 안정 구간이다.
 최대 경로 지연은 Setup에, 최소 경로 지연은 Hold에 관련된다.

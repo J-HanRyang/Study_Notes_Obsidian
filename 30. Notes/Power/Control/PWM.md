@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ PWM은 펄스 폭을 조절해 한 주기 안의 ON 비율을 바꾸는 Pulse Wi
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/pwm.svg]]
+![[_Attachment/notes-diagrams/pwm.svg|1100]]
 
 같은 주기에서 30%와 60% Duty를 비교했다.
 전력 회로는 펄스의 전압 평균만 읽는 대신 인덕터와 커패시터에 에너지를 저장·전달한다.

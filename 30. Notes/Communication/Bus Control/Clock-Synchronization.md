@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ I2C Clock Synchronization은 여러 Controller의 Clock 구동을 실제 공유 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/stretch.svg]]
+![[_Attachment/notes-diagrams/stretch.svg|1100]]
 
 LOW 구간은 모든 송신자가 해제해야 끝나고 HIGH 구간은 하나라도 LOW를 시작하면 끝난다.
 그림의 해제 의도와 실제 선을 비교하면 동기화의 전기적 근거를 볼 수 있다.
@@ -37,7 +39,7 @@ Target 처리 대기인 Stretching과 Controller 사이 Clock 정렬은 목적�
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#6. Clock Stretching과 Clock 동기화|동기화 동작]]
+- [[30. Notes/Protocol/Serial/I2C#Clock Stretching과 Clock 동기화|동기화 동작]]
 - [[30. Notes/Communication/Bus Control/Clock-Stretching|Clock Stretching]]
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Communication/Bus Control/Arbitration|Arbitration]]

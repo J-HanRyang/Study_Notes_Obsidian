@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ tags:
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/power-sequence.svg]]
+![[_Attachment/notes-diagrams/power-sequence.svg|1100]]
 
 그림은 Main/Sub 사이 요청과 준비 확인을 나눈 개념 모델이다.
 실제 신호 이름·극성·핀 수·SPMI 사용 여부를 확정한 연결도는 아니다.

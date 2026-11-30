@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Bus Recovery는 통신 중단이나 고정된 신호선 때문에 진행할 수 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/recovery.svg]]
+![[_Attachment/notes-diagrams/recovery.svg|1100]]
 
 SDA가 LOW로 고정된 경우와 SCL 자체가 LOW로 고정된 경우를 먼저 나눈다.
 SCL이 실제 HIGH로 올라갈 수 있어야 Clock 기반 Bus Clear를 진행할 수 있다.
@@ -36,7 +38,7 @@ Controller Reset으로 Target이 바이트 중간에 남았을 때 최대 9 Cloc
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#9. 충돌과 Bus Hang을 구분|고정 LOW와 복구]]
+- [[30. Notes/Protocol/Serial/I2C#충돌과 Bus Hang을 구분|고정 LOW와 복구]]
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Communication/Bus Control/Arbitration|Arbitration]]
 

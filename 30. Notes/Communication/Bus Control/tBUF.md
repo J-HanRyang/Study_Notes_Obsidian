@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ tBUF는 STOP 조건과 다음 START 조건 사이에 요구되는 최소 Bus Fre
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/bus-conditions.svg]]
+![[_Attachment/notes-diagrams/bus-conditions.svg|1100]]
 
 STOP의 SDA 상승부터 다음 START의 SDA 하강까지를 표시한다.
 데이터 중간의 HIGH 구간과 다른 시간 항목이다.
@@ -37,7 +39,7 @@ t_SU:STA 등 다른 START 타이밍은 별도로 지켜야 한다.
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#8. Bus Busy와 tBUF|I2C의 tBUF]]
+- [[30. Notes/Protocol/Serial/I2C#Bus Busy와 tBUF|I2C의 tBUF]]
 - [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Communication/Bus Control/Arbitration|Arbitration]]
 - [[30. Notes/Communication/Bus Control/Bus-Recovery|Bus-Recovery]]

@@ -7,6 +7,7 @@ tags:
   - cross
   - assertion
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -232,4 +233,5 @@ Functional coverage 100%의 범위는?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 13장 - Report와 디버깅|UVM 기초 13장 - Report와 디버깅]]
+- [[30. Notes/UVM/UVM 기초 15장 - Callback|UVM 기초 15장 - Callback]]

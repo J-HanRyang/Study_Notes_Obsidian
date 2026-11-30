@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ NAND는 AND 결과를 반전하며 모든 입력이 HIGH일 때만 LOW를 출력
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/nand.svg]]
+![[_Attachment/notes-diagrams/nand.svg|1100]]
 
 2입력 CMOS NAND의 위쪽 PMOS는 병렬이고 아래쪽 NMOS는 직렬이다.
 A와 B Gate는 같은 이름의 PMOS·NMOS에 각각 연결한다.

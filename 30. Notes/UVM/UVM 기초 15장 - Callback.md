@@ -6,6 +6,7 @@ tags:
   - factory
   - error_injection
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -248,4 +249,5 @@ A가 F0 대입, B가 FF XOR, A→B면 결과는?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 14장 - Coverage와 Assertion|UVM 기초 14장 - Coverage와 Assertion]]
+- [[30. Notes/UVM/UVM 기초 16장 - Register Abstraction Layer|UVM 기초 16장 - Register Abstraction Layer]]

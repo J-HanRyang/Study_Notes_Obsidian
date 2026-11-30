@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -16,7 +18,7 @@ Noise Margin은 송신 출력 전압과 수신 입력 판정 기준 사이에 �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/noise.svg]]
+![[_Attachment/notes-diagrams/noise.svg|1100]]
 
 왼쪽은 출력 보장 LOW/HIGH, 오른쪽은 입력 허용 LOW/HIGH 범위다.
 같은 높이의 전압 기준을 비교해 LOW와 HIGH 여유를 각각 읽는다.

@@ -6,6 +6,7 @@ tags:
   - copy
   - clone
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -381,4 +382,5 @@ Override 설정 뒤 기존 a의 타입은 바뀌는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 6장 - uvm_object와 uvm_component|UVM 기초 6장 - uvm_object와 uvm_component]]
+- [[30. Notes/UVM/UVM 기초 8장 - Phase와 Objection|UVM 기초 8장 - Phase와 Objection]]

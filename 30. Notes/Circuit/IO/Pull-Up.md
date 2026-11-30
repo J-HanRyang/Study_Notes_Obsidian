@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Pull-Up은 신호선이 능동 구동되지 않을 때 전원 쪽의 기본 전�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg]]
+![[_Attachment/notes-diagrams/open-drain.svg|1100]]
 
 R_P가 신호선과 VDD 사이에 있고 LOW 구동 소자와 버스 capacitance가 부하가 된다.
 이 그림의 저항 풀업은 전류 제한과 RC 상승 시간을 동시에 결정한다.
@@ -38,7 +40,7 @@ VDD=3.3 V, R_P=4.7 kΩ, V_OL≈0 V이면 LOW 구동 전류는 약 0.70 mA다.
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/I2C#10. 풀업과 데이터 검사|I2C 풀업 계산]]
+- [[30. Notes/Protocol/Serial/I2C#풀업과 데이터 검사|I2C 풀업 계산]]
 - [[30. Notes/Circuit/IO/Open-Drain|Open-Drain]]
 - [[30. Notes/Circuit/IO/Push-Pull|Push-Pull]]
 

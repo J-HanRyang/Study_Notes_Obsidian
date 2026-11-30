@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Source Follower는 Gate 입력의 변화를 Source 출력으로 전달하는 Com
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/follower.svg]]
+![[_Attachment/notes-diagrams/follower.svg|1100]]
 
 Drain을 VDD에 연결하고 Source에 바이어스 전류원을 둔다.
 출력 Source가 올라가면 V_GS가 줄어 전류 증가를 억제하는 국소 피드백이 생긴다.

@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ AHB-Lite는 한 버스 구간의 단일 Master가 주소 단계와 데이터 단
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/ahb.svg]]
+![[_Attachment/notes-diagrams/ahb.svg|1100]]
 
 Cycle 2에서는 주소 B와 데이터 A가 함께 보인다.
 데이터 단계의 Slave 선택은 현재 보이는 주소 B가 아니라 앞서 수락된 주소 A에 대응해야 한다.
@@ -95,4 +97,4 @@ APB처럼 같은 전송의 SETUP·ACCESS를 반복하는 구조로 이해하면 
 # 7. 참고자료
 
 - [Arm AHB-Lite IHI 0033A](https://documentation-service.arm.com/static/5f914801f86e16515cdc2a27)
-- [[40_PDF/AMBA/AHB_Lite_Study_Guide.pdf|기존 학습 PDF]]
+- [[40_PDF/AMBA/AHB_Lite_Study_Guide.pdf|관련 PDF]]

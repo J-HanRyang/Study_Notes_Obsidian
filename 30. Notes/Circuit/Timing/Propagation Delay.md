@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ Propagation Delay는 입력의 기준 전압 통과부터 대응하는 출력의
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/delay.svg]]
+![[_Attachment/notes-diagrams/delay.svg|1100]]
 
 입력 상승이 출력 하강으로 전달되는 인버터 예시다.
 입력 50%와 출력 50% 사이가 t_PHL이고 한 출력의 10~90% 이동은 Rise/Fall Time이다.

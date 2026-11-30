@@ -6,6 +6,7 @@ tags:
   - handshake
   - response
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -393,4 +394,5 @@ Item_done이 빠지면 어떤 일이 생기는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 8장 - Phase와 Objection|UVM 기초 8장 - Phase와 Objection]]
+- [[30. Notes/UVM/UVM 기초 10장 - Config DB와 Virtual Interface|UVM 기초 10장 - Config DB와 Virtual Interface]]

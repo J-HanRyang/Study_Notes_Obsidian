@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -12,12 +14,11 @@ PMBus 설정·상태 관리와 함께 쓸 수 있지만 별도 신호와 프레�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/avsbus.svg]]
+![[_Attachment/notes-diagrams/avsbus.svg|1100]]
 
 Controller는 AVS_Clock과 AVS_CData를 보내고 Target은 AVS_TData로 응답한다.
-이 노트의 상세 전송 기준은 보유한 **PMBus Part III Rev.1.5 해설 PDF**다.
-이 판본은 Controller 1개와 Target 1개의 전용 Point-to-point Link이며 한 Target 안의 Rail은 Selector로 고른다.
-별도 AVSBus 2.1 규격과는 주소·길이·StartCode를 혼합하지 않는다.
+PMBus Part III Rev.1.5의 AVSBus 동작을 설명한다.
+Controller 1개와 Target 1개가 전용 Point-to-point Link로 연결되고 한 Target 안의 여러 출력은 Rail Selector로 고른다.
 
 # 3. 동작과 사용
 
@@ -32,11 +33,12 @@ Target은 자체적으로 전송을 시작하거나 Clock을 만드는 Controlle
 3-wire의 Interrupt 요청은 Controller에 Frame을 요청하는 기능과 구분한다.
 Clock·CData·TData의 송신 주체가 정해져 있으므로 I2C의 공유 SDA와 같은 방식으로 읽지 않는다.
 Part III 1.5의 정상 연결은 풀업이 있어야만 HIGH가 되는 공유 Open-Drain 버스를 전제로 하지 않는다.
-정확한 전기적 구동·전압·전원 차단 조건은 해당 판본과 제품 핀 명세를 적용한다.
+예를 들어 I/O 전원이 1.8 V이면 입력 LOW 범위는 0.72 V 이하, HIGH 범위는 1.08 V 이상이다.
+두 값 사이의 전압은 안정된 논리 판정 구간으로 사용하지 않는다.
 
-## 판본과 Frame 경계
+## Frame과 재동기화
 
-| 항목 | Part III 1.5 학습 기준 |
+| 항목 | 동작 |
 |---|---|
 | Frame | Controller sub-frame 32 bit + Target sub-frame 32 bit |
 | StartCode | 01b |
@@ -46,9 +48,10 @@ Part III 1.5의 정상 연결은 풀업이 있어야만 HIGH가 되는 공유 Op
 | 재동기화 | CData에서 Clock과 함께 연속 1을 34개 수신 |
 
 Clock 정지 상태에서 CData가 HIGH인 시간이 길어지는 것만으로 34개 수신 조건을 만족하지 않는다.
-연속 1 도중 0을 수신하거나 유효 CRC의 Controller sub-frame을 수신했을 때의 Counter 처리도 학습 PDF와 원문 §5.6을 대조한다.
-별도 AVSBus 2.x의 48-bit sub-frame·Marker 등 과거 메모는 이 Part III 1.5 프레임에 사용하지 않는다.
-최신 공개 안내에는 별도 AVSBus 2.1이 제시되며 이 노트는 그 전문 검증본이 아니다.
+연속 1을 세는 중 0을 받으면 Counter를 0으로 초기화한다.
+Controller sub-frame의 CRC 검증이 성공했을 때도 Counter를 초기화한다.
+이때 CRC 성공은 통신 비트열이 맞다는 뜻이며 명령의 Rail·데이터·권한까지 유효하다는 뜻은 아니다.
+따라서 정상 Frame 끝의 1과 Idle의 1을 무조건 이어 세어 유효한 전송을 중단하지 않는다.
 
 ## 명령과 Rail
 
@@ -68,7 +71,7 @@ Idle에서 시작하는 첫 Controller sub-frame과 함께 보이는 상태 전�
 
 ## PMBus 제어권
 
-Part III 1.5 학습에서는 PMBus가 AVSBus의 설정 제어권을 부여하거나 회수한다.
+PMBus는 AVSBus의 설정 제어권을 부여하거나 회수한다.
 Read 허용과 Write 제어권은 구분하며 제어권 없는 Write는 적용하면 안 된다.
 제어 경로를 바꾸기 전에 목표값을 맞추어 불필요한 전압 변동을 줄인다.
 반환 TargetAck·현재 제어 인터페이스·보류값·적용값·측정값을 따로 관찰한다.
@@ -99,12 +102,9 @@ Write-and-Hold 뒤에는 보류값만 바뀌고 Commit 뒤에는 적용 목표�
 
 - [[30. Notes/Protocol/Power Management/PMBus|PMBus]]
 - [[30. Notes/Power/Control/VR Controller|VR Controller]]
-- [[30. Notes/Protocol/00_Protocol_Index|프로토콜 목차]]
 
 # 7. 참고자료
 
-- [[40_PDF/Power Management/PMBus_Part_III_Study_Guide.pdf|Part III Rev.1.5 학습 PDF: §5~7, Frame·Timing·응답]]
+- [[40_PDF/Power Management/PMBus_Part_III_Study_Guide.pdf|PMBus Part III Rev.1.5]]
 - [PMBus 공식 규격 안내](https://pmbus.org/current-specifications/)
 - [PMBus 공개 구판](https://pmbus.org/specification-archives/)
-
-학습 PDF를 읽어 구조를 정리했으며 해당 개정판 원문과 DUT 명세가 상세 구현의 최종 기준이다.

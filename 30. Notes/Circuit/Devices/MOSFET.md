@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ MOSFET은 Gate와 Source 사이 전압으로 Drain-Source 전류를 제어하는
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/mosfet.svg]]
+![[_Attachment/notes-diagrams/mosfet.svg|1100]]
 
 NMOS의 Drain을 저항을 통해 VDD에 연결하고 Source를 GND에 둔 공통 Source 예다.
 Gate 전압은 GND 기준 절댓값보다 V_GS로 읽고 출력은 Drain에서 관찰한다.

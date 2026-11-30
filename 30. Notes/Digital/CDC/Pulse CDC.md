@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Pulse CDC는 다른 클록 도메인으로 짧은 이벤트를 손실·중복 �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/pulse-cdc.svg]]
+![[_Attachment/notes-diagrams/pulse-cdc.svg|1100]]
 
 수신 상승 에지 사이에만 존재하는 짧은 Pulse는 관찰되지 않을 수 있다.
 Pulse를 늘리거나 Toggle·Handshake로 사건을 저장한 뒤 수신 도메인에서 복원한다.

@@ -7,6 +7,7 @@ tags:
   - predictor
   - mirror
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -404,4 +405,4 @@ W1C 현재값 1111에 0101을 쓰면?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 15장 - Callback|UVM 기초 15장 - Callback]]

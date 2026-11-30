@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ Boost는 인덕터에 저장한 에너지를 입력과 함께 출력에 전달�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/boost.svg]]
+![[_Attachment/notes-diagrams/boost.svg|1100]]
 
 L은 Vin과 SW 사이, Q는 SW와 GND 사이, 다이오드는 SW에서 출력 방향으로 연결된다.
 ON에는 Vin→L→Q→GND로 충전하고 C가 부하를 공급한다.

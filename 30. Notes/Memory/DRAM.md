@@ -3,6 +3,8 @@ type: term
 domain: Memory
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ DRAM은 접근 트랜지스터와 저장 capacitance의 전하로 비트를 표�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/dram.svg]]
+![[_Attachment/notes-diagrams/dram.svg|1100]]
 
 1T1C Cell에서 WL이 접근 트랜지스터를 켜면 BL과 저장 노드가 연결된다.
 작은 저장 전하 변화는 Sense amplifier가 증폭하고 읽은 뒤 복원한다.

@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ OCP는 허용 범위를 넘는 전류를 감지하고 전력단을 보호하는 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/ocp.svg]]
+![[_Attachment/notes-diagrams/ocp.svg|1100]]
 
 전류 감지 뒤 임계값·지속 시간 조건을 판정하고, 보호 출력과 상태 보고를 각각 만든다.
 Mask가 어느 가지에 적용되는지는 제품별로 확인해야 한다.

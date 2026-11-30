@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ Buck-Boost는 출력 전압 크기를 입력보다 높이거나 낮출 수 있�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/buckboost.svg]]
+![[_Attachment/notes-diagrams/buckboost.svg|1100]]
 
 그림은 기본 반전형이다.
 Q는 Vin과 SW 사이, L은 SW와 GND 사이이고 다이오드의 Anode가 음의 출력, Cathode가 SW에 연결된다.

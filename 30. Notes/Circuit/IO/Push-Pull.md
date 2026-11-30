@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Push-Pull은 전원 쪽과 GND 쪽 경로로 HIGH와 LOW를 모두 능동 구동
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/inverter.svg]]
+![[_Attachment/notes-diagrams/inverter.svg|1100]]
 
 그림의 CMOS 출력단이 대표적인 예다.
 상단 PMOS가 출력을 충전하고 하단 NMOS가 방전하며 두 경로가 동시에 강하게 켜지지 않게 한다.

@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -14,7 +16,7 @@ Buck은 스위치와 인덕터·커패시터로 입력보다 낮은 양의 DC �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/buck.svg]]
+![[_Attachment/notes-diagrams/buck.svg|1100]]
 
 그림은 비동기 Buck이며 다이오드의 Anode는 GND, Cathode는 SW다.
 ON에는 Vin→Q→L→출력, OFF에는 GND→D→L→출력으로 전류가 이어진다.

@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ OP AMP는 두 입력 전압 차이를 큰 이득으로 증폭하고 피드백과
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/opamp.svg]]
+![[_Attachment/notes-diagrams/opamp.svg|1100]]
 
 그림은 비반전 증폭기다.
 Vin은 + 입력으로, 출력의 R_f·R_g 분압은 − 입력으로 돌아간다.

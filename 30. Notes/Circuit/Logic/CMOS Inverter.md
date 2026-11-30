@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ CMOS Inverter는 PMOS Pull-up과 NMOS Pull-down을 조합해 입력 논리값을
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/inverter.svg]]
+![[_Attachment/notes-diagrams/inverter.svg|1100]]
 
 PMOS Source는 VDD, NMOS Source는 GND에 놓인다.
 두 Gate를 Vin에 함께 연결하고 두 Drain의 접점을 Vout으로 사용한다.

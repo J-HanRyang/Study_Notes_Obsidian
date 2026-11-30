@@ -6,6 +6,7 @@ tags:
   - semaphore
   - process
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -381,4 +382,5 @@ Mailbox 수신 객체를 독립시키려면?
 
 # 8. 관련 노트
 
-[목차](<../UVM/00_UVM_Index.md>)
+- [[30. Notes/SystemVerilog/UVM 기초 1장 - 객체지향 문법|UVM 기초 1장 - 객체지향 문법]]
+- [[30. Notes/SystemVerilog/UVM 기초 3장 - Randomization과 Constraint|UVM 기초 3장 - Randomization과 Constraint]]

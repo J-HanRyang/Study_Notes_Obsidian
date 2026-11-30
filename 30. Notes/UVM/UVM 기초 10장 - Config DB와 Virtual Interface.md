@@ -5,6 +5,7 @@ tags:
   - scope
   - configuration
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -391,4 +392,5 @@ Create("drv", this)의 경로 leaf는?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 9장 - Sequence와 Driver Handshake|UVM 기초 9장 - Sequence와 Driver Handshake]]
+- [[30. Notes/UVM/UVM 기초 11장 - TLM과 Analysis|UVM 기초 11장 - TLM과 Analysis]]

@@ -3,6 +3,8 @@ type: term
 domain: Digital
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Clock Skew는 같은 기준 클록 에지가 서로 다른 Register에 도착하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/timing.svg]]
+![[_Attachment/notes-diagrams/timing.svg|1100]]
 
 Launch FF의 출발 시각과 Capture FF의 수신 시각을 구분한다.
 이 노트는 skew=t_capture−t_launch 부호를 사용한다.

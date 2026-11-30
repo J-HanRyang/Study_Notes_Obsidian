@@ -7,6 +7,7 @@ tags:
   - imp
   - fifo
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -360,4 +361,5 @@ Subscriber 하나가 공유 tr을 수정하면?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 10장 - Config DB와 Virtual Interface|UVM 기초 10장 - Config DB와 Virtual Interface]]
+- [[30. Notes/UVM/UVM 기초 12장 - Monitor와 Scoreboard|UVM 기초 12장 - Monitor와 Scoreboard]]

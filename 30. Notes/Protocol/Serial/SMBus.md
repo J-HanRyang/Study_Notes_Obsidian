@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,26 +13,26 @@ SMBus는 I2C 기반 공유선 위에 시스템 관리를 위한 전송 형식·�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/read-word.svg]]
+![[_Attachment/notes-diagrams/read-word.svg|1100]]
 
 정상 Read Word의 byte 흐름을 표시했다.
 주소·Cmd 뒤 ACK는 Slave가, 읽는 데이터 뒤 ACK/NACK는 Master가 보낸다.
 이 그림은 PEC가 없는 경우다.
 
-![[_Attachment/notes-diagrams/pec.svg]]
+![[_Attachment/notes-diagrams/pec.svg|1100]]
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
 
 # 3. 동작과 사용
 
-## 1. 뜻과 기준
+## 뜻과 기준
 
 - SMBus는 시스템 관리 장치가 공통 전송 형식과 시간·오류 처리 규칙으로 통신하는 버스다.
 - 이 노트의 기준은 **SMBus Specification 3.0**이다.
 - 후속 버전의 변경 사항을 섞지 않는다.
 - [[30. Notes/Protocol/Serial/I2C|I2C]]의 Open-Drain, 비트·바이트 전송, 중재를 먼저 이해하면 읽기 쉽다.
 
-## 2. I2C와 무엇이 다른가?
+## I2C와 무엇이 다른가?
 
 | 항목 | I2C 기본 전송 | SMBus 3.0 |
 |---|---|---|
@@ -46,7 +48,7 @@ SMBus는 I2C 기반 공유선 위에 시스템 관리를 위한 전송 형식·�
 - **Timeout만 더한 I2C라고 보면 빠지는 규칙이 많다.**
 - 같은 배선 방식이어도 전압·전류, 타이밍, 지원 기능을 확인해야 혼용 가능 여부를 판단할 수 있다.
 
-## 3. 역할과 표기
+## 역할과 표기
 
 - **Master:** Transaction을 시작하고 Clock을 생성한다.
 - **Slave:** 주소로 선택되어 응답한다.
@@ -67,9 +69,9 @@ SMBus는 I2C 기반 공유선 위에 시스템 관리를 위한 전송 형식·�
 | Cmd / Lo / Hi | Command Code / Low Byte / High Byte |
 
 - 그림은 정상적으로 ACK되는 경우를 표현한다.
-- 오류·미지원·길이 조건에서는 규격과 장치 정의에 따른 처리가 필요하다.
+- 오류를 읽을 때는 어느 주소·명령·Count·데이터·PEC 뒤에서 NACK가 나왔는지부터 구분한다.
 
-## 4. 대표 전송을 먼저 읽기
+## 대표 전송을 먼저 읽기
 
 ### Write Word
 
@@ -102,7 +104,7 @@ S | 0x54 | A_S | 0x10 | A_S | Sr | 0x55 | A_S | 0x34 | A_M | 0x12 | N_M | P
 - `0x54/0x55`는 주소와 R/W를 합친 전송 바이트다.
 - 명령 `0x10`의 실제 뜻은 장치 데이터시트에서 정한다.
 
-## 5. 15개 기본 Command Protocol 지도
+## 15개 기본 Command Protocol 지도
 
 | Protocol | 데이터와 용도 |
 |---|---|
@@ -122,9 +124,9 @@ S | 0x54 | A_S | 0x10 | A_S | Sr | 0x55 | A_S | 0x34 | A_M | 0x12 | N_M | P
 | Write 64 | Cmd 뒤 8바이트 송신 |
 | Read 64 | Cmd 지정 후 8바이트 수신 |
 
-- 이 노트의 기준인 3.0 공개 규격 §6.5.7은 Block Read/Write의 Count 0과 최대 255 데이터 바이트를 허용한다.
+- SMBus 3.0의 Block Read/Write는 Count 0과 최대 255 데이터 바이트를 허용한다.
 - Block Write–Block Read Process Call은 송신 M, 수신 N에 대해 M ≥ 0, N ≥ 0, M + N ≤ 255다.
-- 2.0 규격이나 특정 드라이버·장치의 32바이트 제한과 섞지 않고 실제 지원 길이를 확인한다.
+- SMBus 2.0이나 32바이트까지만 처리하는 Host·장치와 연결할 때는 이 255바이트 전송 범위를 공통 지원 기능으로 가정하지 않는다.
 - 장치가 이 형식을 모두 지원할 필요는 없다.
 
 ### 나머지 형식의 공통 골격
@@ -144,9 +146,10 @@ Block Read : S | AddrW | A_S | Cmd | A_S | Sr | AddrR | A_S | Count | A_M | D1 |
 - Block 그림은 데이터가 1바이트 이상인 경우이며, Count 0의 전송은 별도 경계 조건으로 다룬다.
 - Read 32/64는 Read Byte의 데이터 구간을 각각 4/8바이트로 확장해 이해한다.
 - 중간 바이트에는 Master ACK, 마지막 바이트에는 Master NACK가 온다.
-- 숫자의 바이트 배열과 Command 의미는 규격 및 장치 정의를 함께 확인한다.
+- 숫자 Word는 Low Byte부터 보내고 각 바이트의 비트는 MSB부터 보낸다.
+- 같은 데이터 값이라도 Command Code가 바뀌면 그 값의 기능과 단위는 달라질 수 있다.
 
-## 6. PEC를 붙이면 달라지는 것
+## PEC를 붙이면 달라지는 것
 
 - [[30. Notes/Communication/SMBus/PEC|PEC]]는 CRC-8 기반 오류 검사용 바이트다.
 
@@ -174,7 +177,7 @@ S | AddrW | A_S | Cmd | A_S | Sr | AddrR | A_S | Lo | A_M | Hi | A_M | PEC | N_M
 - 예시 Read Word의 PEC 입력 순서는 `54 10 55 34 12`다.
 - 초깃값 0, MSB-first, 반사 없음, 최종 XOR 0으로 CRC-8을 계산하면 PEC는 `0x25`이다.
 
-## 7. ACK/NACK는 구간별로 해석
+## ACK/NACK는 구간별로 해석
 
 - 기본 응답 동작은 [[30. Notes/Communication/Response/ACK|ACK]]와 [[30. Notes/Communication/Response/NACK|NACK]]에서 확인한다.
 - 여기서는 SMBus에서 추가로 확인할 조건만 정리한다.
@@ -182,14 +185,14 @@ S | AddrW | A_S | Cmd | A_S | Sr | AddrR | A_S | Lo | A_M | Hi | A_M | PEC | N_M
 | 상황 | 해석 |
 |---|---|
 | 자기 주소 수신 | SMBus 장치는 자기 주소에 ACK해야 함 |
-| 주소 외 바이트에서 Busy·데이터 준비 안 됨 | 규격의 NACK 또는 허용 시간 내 Clock 연장 조건 확인 |
-| 잘못된 명령·데이터 | 규격에 따른 NACK·종료·재시도 처리 |
+| 주소 외 바이트에서 Busy·데이터 준비 안 됨 | 수신 단계의 NACK와 Clock LOW 연장을 구분하고 연장 시간 제한 적용 |
+| 잘못된 명령·데이터 | NACK 위치와 전송 종료를 관찰하고 재시도 때 앞서 수행한 동작의 부작용 구분 |
 | Write PEC 뒤 NACK | 수신 측이 감지한 오류 가능성. PEC 외 원인도 확인 |
 
 - 주소 ACK만으로 데이터 준비나 명령 실행 완료를 의미하지 않는다.
 - I2C 장치의 ACK Polling 관행을 SMBus의 주소 응답 규칙에 그대로 옮기지 않는다.
 
-## 8. CLK LOW를 네 가지로 구분
+## CLK LOW를 네 가지로 구분
 
 | 종류 | 의미 |
 |---|---|
@@ -209,25 +212,25 @@ S | AddrW | A_S | Cmd | A_S | Sr | AddrR | A_S | Lo | A_M | Hi | A_M | PEC | N_M
 
 - Timeout을 단순한 '전체 Transaction 제한 35 ms'로 해석하지 않는다.
 - 검출 후 통신 상태를 초기화하고 새 START를 수용하는 조건도 포함된다.
-- 주기적인 Stretching의 최소 주파수 조건과 비주기적 처리 지연은 규격 주석을 함께 읽는다.
+- 주기적으로 반복하는 Stretching은 유효 Clock 속도에도 영향을 주며 한 번의 비주기적 처리 대기와 구분한다.
 
 ### Bus Idle
 
 - STOP을 관찰한 경우 tBUF 조건으로, 중간 합류 등으로 이전 상태를 모르는 경우에는 규격의 $t_{HIGH,max}$ 조건으로 Idle을 판단할 수 있다.
 - 따라서 I2C와 SMBus의 Idle 판단을 완전히 동일하게 설명하지 않는다.
 
-## 9. 멀티 Master와 같은 주소의 Slave
+## 멀티 Master와 같은 주소의 Slave
 
 - 동시 시작한 Master는 실제 CLK으로 동기화하고 DAT의 첫 차이에서 중재한다.
 - 같은 주소·같은 데이터라면 뒤 구간까지 중재가 이어질 수 있다.
 - Read 데이터는 Slave가 보내므로 Controller 간 차이가 즉시 드러나지 않을 수 있다.
-- ACK/NACK나 STOP/Sr가 달라지는 경계는 규격의 중재 범위와 구현 대응을 확인한다.
+- 한쪽의 STOP·Repeated START와 다른 쪽의 데이터 전송이 겹치는 조합은 정상적인 데이터 비트 중재와 구분한다.
 - 같은 주소의 일반 Slave 여러 개는 ACK만으로 개수를 판별할 수 없다.
 - ARP·ARA의 규정된 응답 중재와 일반적인 주소 중복은 서로 다르다.
 
-- 기본 전기적 설명은 [[30. Notes/Protocol/Serial/I2C#7. Arbitration: 처음 다른 비트에서 결정|I2C 중재]]와 연결된다.
+- 기본 전기적 설명은 [[30. Notes/Protocol/Serial/I2C#Arbitration: 처음 다른 비트에서 결정|I2C 중재]]와 연결된다.
 
-## 10. ARP, ARA, Host Notify
+## ARP, ARA, Host Notify
 
 | 기능 | 시작 주체·방식 | 목적 |
 |---|---|---|
@@ -279,13 +282,13 @@ flowchart LR
 | 0x0C | Alert Response Address |
 | 0x61 | SMBus Device Default Address, ARP |
 
-- 예약·사전 할당 주소 전체는 규격 Appendix C를 확인한다.
-- 주소를 임의로 배정하기 전에 예약 범위를 확인한다.
+- 0x08·0x0C·0x61은 위 관리 기능에 사용되므로 일반 Slave의 임의 주소로 중복 배정하지 않는다.
 
 ### SMBSUS#
 
 - 선택적인 시스템 Suspend/Resume 관련 신호다.
-- CLK/DAT의 한 비트가 아니며, 보드의 Suspend 동작·통신 재개 순서는 Appendix B와 시스템 정의를 함께 따른다.
+- CLK/DAT의 한 비트가 아니라 별도 Suspend 요청선이다.
+- Suspend로 들어가거나 복귀하는 상태 변화와 진행 중인 버스 Transaction의 종료를 구분한다.
 
 # 4. 예시
 
@@ -302,19 +305,16 @@ PEC를 쓰면 0x25를 더 받고 마지막 NACK도 PEC 뒤로 이동한다.
 
 # 5. 헷갈리는 점
 
-본문의 수치·Block 길이는 기존 학습 기준인 SMBus 3.0으로 유지했다.
-공개 안내의 3.3.1을 확인했지만 모든 후속 변경을 이 본문에 섞어 적용한 것은 아니다.
+Block의 Count는 뒤따르는 데이터 바이트 수이며 주소·Command·ACK·PEC를 합친 전체 비트 수가 아니다.
+Word는 Low Byte부터 전송하지만 각 바이트 안의 비트는 MSB부터 전송한다.
+Clock LOW Timeout은 한 번의 연속 LOW 시간이고 누적 Clock Extension 제한과 다르다.
 
 # 6. 관련 노트
 
 - [[30. Notes/Communication/SMBus/Command-Code|Command Code]] · [[30. Notes/Communication/Framing/Transaction|Transaction]] · [[30. Notes/Communication/SMBus/PEC|PEC]] · [[30. Notes/Communication/SMBus/ARP|ARP]] · [[30. Notes/Communication/SMBus/UDID|UDID]]
-- [[30. Notes/Protocol/00_Protocol_Index|프로토콜 목차와 비교]]
 
 # 7. 참고자료
 
 - [SMBus 3.0](https://www.smbus.org/specs/SMBus_3_0_20141220.pdf)
 - [SMBus 3.3.1](https://www.smbus.org/specs/SMBus_3_3_1_20241020.pdf)
-- [[40_PDF/I2C-SMBus/SMBus_학습자료.pdf|기존 학습 PDF]]
-
-그림은 개념을 설명하기 위해 새로 작성했다.
-기존 학습 PDF와 공개 원문 규격은 근거의 성격이 다르다.
+- [[40_PDF/I2C-SMBus/SMBus_학습자료.pdf|관련 PDF]]

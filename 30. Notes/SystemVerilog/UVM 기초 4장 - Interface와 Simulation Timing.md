@@ -6,6 +6,7 @@ tags:
   - timing
   - race
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -485,4 +486,5 @@ Modport와 clocking block의 역할 차이는?
 
 # 8. 관련 노트
 
-[목차](<../UVM/00_UVM_Index.md>)
+- [[30. Notes/SystemVerilog/UVM 기초 3장 - Randomization과 Constraint|UVM 기초 3장 - Randomization과 Constraint]]
+- [[30. Notes/UVM/UVM 기초 5장 - UVM 개요와 전체 구조|UVM 기초 5장 - UVM 개요와 전체 구조]]

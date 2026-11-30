@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Comparator는 두 입력 전압의 크기를 비교해 HIGH 또는 LOW 판정으
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/comparator.svg]]
+![[_Attachment/notes-diagrams/comparator.svg|1100]]
 
 + 입력에 Vin, − 입력에 Vref를 넣은 비반전 비교기다.
 Vin>Vref이면 HIGH, Vin<Vref이면 LOW로 읽는 이상적인 극성을 표시했다.

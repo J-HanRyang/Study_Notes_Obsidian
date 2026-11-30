@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ DCM은 주기 중 인덕터 전류가 0에 도달하고 0으로 유지되는 구
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/conduction.svg]]
+![[_Attachment/notes-diagrams/conduction.svg|1100]]
 
 DCM에는 전류 증가, 감소, 0 유지의 세 구간이 있다.
 전류가 0에 한 번 닿기만 하는 경계 전도는 별도로 구분한다.

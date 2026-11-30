@@ -6,6 +6,7 @@ tags:
   - latency
   - reset
 cssclasses:
+  - notes-study-note
   - uvm-study-note
 ---
 
@@ -310,4 +311,5 @@ Full에서 거부된 쓰기를 예상 queue에 넣는가?
 
 # 8. 관련 노트
 
-[목차](<00_UVM_Index.md>)
+- [[30. Notes/UVM/UVM 기초 11장 - TLM과 Analysis|UVM 기초 11장 - TLM과 Analysis]]
+- [[30. Notes/UVM/UVM 기초 13장 - Report와 디버깅|UVM 기초 13장 - Report와 디버깅]]

@@ -3,6 +3,8 @@ type: protocol
 domain: Protocol
 tags:
   - protocol
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,13 +13,13 @@ AMBA는 SoC 내부의 CPU·메모리·주변장치를 연결하기 위한 Arm의
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/amba.svg]]
+![[_Attachment/notes-diagrams/amba.svg|1100]]
 
 CPU 요청은 Interconnect의 주소 해석을 거쳐 SRAM 또는 APB Bridge로 간다.
 Bridge는 상위 버스 전송을 APB의 SETUP·ACCESS로 바꾸고 주소에 맞는 GPIO·UART·Timer를 선택한다.
 그림의 선은 인터페이스 연결을 요약하며 모든 신호를 하나의 물리 선으로 묶었다는 뜻은 아니다.
 
-![[_Attachment/notes-diagrams/amba-multimaster.svg]]
+![[_Attachment/notes-diagrams/amba-multimaster.svg|1100]]
 
 CPU와 DMA가 서로 다른 Slave를 접근하는 경우와 같은 Slave를 두고 경쟁하는 경우를 나누어 본다.
 별도 경로의 병렬 처리 가능 여부는 Interconnect 구현과 Slave의 수락 능력에 달려 있다.

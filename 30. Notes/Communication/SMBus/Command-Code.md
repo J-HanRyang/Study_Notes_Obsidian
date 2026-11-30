@@ -3,6 +3,8 @@ type: term
 domain: Communication
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ SMBus Command Code는 대상 장치에서 수행할 기능을 지정하는 1바�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/read-word.svg]]
+![[_Attachment/notes-diagrams/read-word.svg|1100]]
 
 주소는 장치를 선택하고 Cmd는 그 장치 안의 기능을 선택한다.
 Read Word에서도 먼저 Write 방향으로 Cmd를 보내고 Sr 뒤 읽기 방향으로 바꾼다.
@@ -36,7 +38,7 @@ Quick·Send Byte·Receive Byte처럼 별도 Cmd 필드가 없는 형식도 있�
 
 # 6. 관련 노트
 
-- [[30. Notes/Protocol/Serial/SMBus#4. 대표 전송을 먼저 읽기|SMBus Word 형식]]
+- [[30. Notes/Protocol/Serial/SMBus#대표 전송을 먼저 읽기|SMBus Word 형식]]
 - [[30. Notes/Communication/Framing/Transaction|Transaction]]
 - [[30. Notes/Communication/SMBus/ARP|ARP]]
 - [[30. Notes/Communication/SMBus/PEC|PEC]]

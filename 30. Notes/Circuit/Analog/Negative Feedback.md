@@ -3,6 +3,8 @@ type: term
 domain: Circuit
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ Negative Feedback은 출력 일부를 입력에서 빼서 오차를 줄이는 �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/feedback.svg]]
+![[_Attachment/notes-diagrams/feedback.svg|1100]]
 
 합산점의 +에는 기준값, −에는 β배 된 출력이 들어간다.
 출력이 커지면 오차가 줄어 출력 증가를 억제하는 방향으로 동작한다.

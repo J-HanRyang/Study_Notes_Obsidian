@@ -3,6 +3,8 @@ type: term
 domain: Memory
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -15,7 +17,7 @@ SRAM은 전원이 유지되는 동안 재생 피드백으로 비트를 저장하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/sram.svg]]
+![[_Attachment/notes-diagrams/sram.svg|1100]]
 
 두 인버터를 교차 연결한 Q/Qbar 저장 노드에 접근 NMOS 두 개를 더한 6T Cell이다.
 WL이 켜지면 BL·BLbar를 통해 읽고 쓸 수 있다.

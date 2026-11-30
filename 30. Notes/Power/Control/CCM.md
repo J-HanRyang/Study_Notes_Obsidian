@@ -3,6 +3,8 @@ type: term
 domain: Power
 tags:
   - term
+cssclasses:
+  - notes-study-note
 ---
 
 # 1. 뜻
@@ -11,7 +13,7 @@ CCM은 인덕터 전류가 주기 전체에 걸쳐 이어지는 Continuous Condu
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/conduction.svg]]
+![[_Attachment/notes-diagrams/conduction.svg|1100]]
 
 위쪽 CCM 파형은 i_L의 최솟값이 0보다 크다.
 아래쪽 DCM 파형은 전류가 0에 도달한 뒤 한동안 0을 유지한다.
