@@ -1,9 +1,29 @@
-# 1. 하는 일
+---
+type: term
+domain: SystemVerilog
+tags:
+  - term
+---
+
+# 1. 뜻
+
+SystemVerilog Package는 공유 타입·상수·함수·클래스 선언을 이름 공간으로 묶는 언어 구조다.
+
+# 2. 구조와 그림
+
+![[_Attachment/notes-diagrams/package.svg]]
+
+Common package의 타입을 Main/Sub package가 함께 참조한다.
+Package 정의를 먼저 컴파일하고 사용자 package·module을 뒤에 컴파일한다.
+
+# 3. 동작과 사용
+
+## 하는 일
 
 - SystemVerilog Package는 여러 파일이 공유하는 타입, 상수, 함수와 클래스의 선언을 한 이름 아래 모은다.
 - 패키지 안의 선언은 `common_pkg::cfg_t`처럼 소속을 붙여 쓰거나 `import`로 현재 스코프에서 쓸 수 있다.
 
-# 2. import와 include
+## import와 include
 
 - `import common_pkg::cfg_t;`는 이미 선언된 `cfg_t` 이름을 현재 스코프에 가져온다.
 - `import common_pkg::*;`는 그 패키지의 이름을 필요할 때 찾을 후보로 추가한다.
@@ -14,7 +34,7 @@
 - `.sv`와 `.svh`의 구분은 관리 관례이며 파일에 들어 있는 선언과 컴파일 방식에 따라 적절한 위치가 달라진다.
 - 독립된 `module`, `interface`, `package` 선언은 패키지 본문 밖에 둔다.
 
-# 3. main과 sub가 공통 타입을 쓸 때
+## main과 sub가 공통 타입을 쓸 때
 
 - `main_pkg`와 `sub_pkg`가 같은 `common_pkg::cfg_t`를 참조하면 TB가 동일한 타입을 양쪽에 전달할 수 있다.
 - 예제의 TB는 패키지 소속을 직접 적어서 타입과 함수의 출처를 드러낸다.
@@ -62,7 +82,7 @@ endmodule
 - 중간 패키지가 공통 이름을 공개해야 할 때는 명시적으로 import한 이름에 `export common_pkg::cfg_t;`를 적용할 수 있다.
 - main과 sub가 서로를 import해야 하는 구조가 생기면 공유 선언이 어느 패키지로 빠져야 의존성이 한 방향이 되는지 먼저 확인한다.
 
-# 4. 클래스 파일과 전처리 조건 관리
+## 클래스 파일과 전처리 조건 관리
 
 - 예를 들어 `dv_pkg.sv`를 파일 목록에서 컴파일하고 내부의 `driver.svh`는 그 패키지 안에서 한 번만 포함한다.
 - `include`를 찾는 경로는 파일 검색에 쓰이며 패키지 선언의 컴파일 순서와 별개다.
@@ -89,3 +109,22 @@ endmodule
 
 - def::ins는 구조체 타입이고 iw는 모듈 인스턴스가 실제로 받는 값이다.
 - 타입을 import하면 선언에서 ins라는 짧은 이름을 쓸 수 있으며 필드는 iw.a로 읽는다.
+
+# 4. 예시
+
+common_pkg::cfg_t를 양쪽이 참조하면 같은 타입이다.
+같은 class 소스를 서로 다른 두 package에 include하면 소속이 다른 별도 타입이 된다.
+
+# 5. 헷갈리는 점
+
+import는 이름 조회 범위를 지정하고 include는 소스 텍스트를 삽입한다.
+순환 의존성을 import 순서 조정만으로 해결하려 하지 않는다.
+
+# 6. 관련 노트
+
+[[30. Notes/00_Notes_Index|전체 목차]]
+
+# 7. 참고자료
+
+- [[30. Notes/SystemVerilog/UVM 기초 1장 - 객체지향 문법|객체와 타입 학습]]
+- 문법 세부 기준: 사용하는 IEEE 1800 SystemVerilog LRM의 Package 및 name resolution 절.

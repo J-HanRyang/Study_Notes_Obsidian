@@ -65,12 +65,12 @@ values[0] = 10;
 values[1] = 20;
 values[2] = 30;
 
-values = new[5](../../20_HW/Verilog/values); // 기존 값을 보존하며 크기 변경
+values = new[5](values); // 기존 값을 보존하며 크기 변경
 values.delete();         // size를 0으로 만듦
 ```
 
 - `new[5]`: 새 배열을 할당하며 기존 값 보존을 기대하면 안 된다.
-- `new[5](../../20_HW/Verilog/values)`: 기존 값을 앞에서부터 복사하고 추가된 `int` element는 0으로 초기화한다.
+- `new[5](values)`: 기존 값을 앞에서부터 복사하고 추가된 `int` element는 0으로 초기화한다.
 - `values.size()`: 현재 element 수를 반환한다.
 
 ### **foreach와 array method**
@@ -381,4 +381,4 @@ Mailbox 수신 객체를 독립시키려면?
 
 # 8. 관련 노트
 
-[목차](<../UVM/UVM 기초 - 목차.md>)
+[목차](<../UVM/00_UVM_Index.md>)

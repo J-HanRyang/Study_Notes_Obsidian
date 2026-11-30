@@ -232,4 +232,4 @@ Functional coverage 100%의 범위는?
 
 # 8. 관련 노트
 
-[목차](<UVM 기초 - 목차.md>)
+[목차](<00_UVM_Index.md>)

@@ -485,4 +485,4 @@ Modport와 clocking block의 역할 차이는?
 
 # 8. 관련 노트
 
-[목차](<../UVM/UVM 기초 - 목차.md>)
+[목차](<../UVM/00_UVM_Index.md>)

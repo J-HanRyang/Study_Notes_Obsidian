@@ -1,0 +1,46 @@
+---
+type: term
+domain: Communication
+tags:
+  - term
+---
+
+# 1. 뜻
+
+Transaction은 요청을 시작해 전송·응답·종료를 묶어 해석하는 통신 작업 단위다.
+
+# 2. 구조와 그림
+
+![[_Attachment/notes-diagrams/read-word.svg]]
+
+그림의 SMBus Read Word는 명령 쓰기와 Sr 뒤 읽기를 한 결합 Transaction으로 다룬다.
+각 주소·데이터 바이트와 ACK는 그 안의 구성 요소다.
+
+# 3. 동작과 사용
+
+- SMBus에서는 START부터 결합된 데이터·Repeated START 등을 거쳐 STOP까지의 형식을 읽는다.
+
+# 4. 예시
+
+AddrW와 Cmd를 쓴 뒤 Sr·AddrR로 전환해 Lo·Hi를 읽는 전체 작업을 한 건으로 기록할 수 있다.
+
+- Read Word는 명령 Write와 데이터 Read를 Sr로 연결한 하나의 결합 작업이다.
+
+# 5. 헷갈리는 점
+
+Transaction의 정확한 경계와 완료 계약은 프로토콜과 TB 설계마다 다르다.
+UVM item 한 개가 반드시 바이트 하나 또는 전체 Transaction 하나와 같지는 않다.
+
+- 바이트 하나나 Clock 한 주기와 같지 않다.
+- 코드 API가 쓰는 Transaction 단위는 정의를 따로 확인한다.
+
+# 6. 관련 노트
+
+- [[30. Notes/Protocol/Serial/I2C#5. Register 읽기 예시|I2C Read]]
+- [[30. Notes/Protocol/Serial/SMBus#4. 대표 전송을 먼저 읽기|SMBus Read]]
+- [[30. Notes/Communication/Framing/Repeated-START|Repeated-START]]
+
+# 7. 참고자료
+
+- [NXP UM10204 Rev 7.0](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+- [SMBus 3.0](https://www.smbus.org/specs/SMBus_3_0_20141220.pdf)

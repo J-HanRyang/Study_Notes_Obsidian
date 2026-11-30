@@ -1,11 +1,37 @@
-# 1. PMBus가 정의하는 것
+---
+type: protocol
+domain: Protocol
+tags:
+  - protocol
+---
+
+# 1. 뜻
+
+PMBus는 전력 변환 장치의 설정·측정·상태·보호를 관리하는 명령 체계와 전송 요구사항을 정의한다.
+
+# 2. 구조와 그림
+
+![[_Attachment/notes-diagrams/power-buses.svg]]
+
+Host 명령, VR 목표값, PWM 전력단, 실제 Rail 측정값을 구분한다.
+PMBus 명령은 주로 설정과 상태 관리를 맡고 전력단의 아날로그 응답과 동일한 시간축으로 완료되지 않는다.
+
+![[_Attachment/notes-diagrams/vr.svg]]
+
+위 그림과 함께 byte 순서·상태 전이를 비교한다.
+
+# 3. 동작과 사용
+
+## 1. PMBus가 정의하는 것
+
 - PMBus는 전력 변환 장치를 설정하고 상태를 읽기 위한 명령 언어를 정의한다.
-- [[30. Notes/Protocol/I2C-SMBus/I2C|I2C]]는 신호와 기본 전송을, [[30. Notes/Protocol/I2C-SMBus/SMBus|SMBus]]는 명령 코드와 데이터가 오가는 트랜잭션 형식을 설명한다.
+- [[30. Notes/Protocol/Serial/I2C|I2C]]는 신호와 기본 전송을, [[30. Notes/Protocol/Serial/SMBus|SMBus]]는 명령 코드와 데이터가 오가는 트랜잭션 형식을 설명한다.
 - PMBus Part I은 일반 요구사항과 전송 방식을, Part II는 명령의 의미·수치 형식·Fault 처리를 다룬다.
 - SMBus의 Write Word는 두 데이터 바이트를 보내는 형식이고, PMBus의 `VOUT_COMMAND`는 그 값을 목표 출력 전압으로 쓰라는 의미다.
 - 버스에서 ACK를 받았다는 사실과 전원 출력이 목표값에 도달했다는 사실은 다른 단계다.
 
-# 2. Part I: 여러 장치를 다루는 전송
+## 2. Part I: 여러 장치를 다루는 전송
+
 - PMBus 장치는 기본적으로 각자의 버스 주소로 선택한다.
 - Group Command는 여러 장치에 쓰기 명령을 하나의 연속 전송으로 전달한다.
 - 각 장치는 전송을 끝내는 STOP을 감지하면 자신이 받은 명령의 실행을 시작한다.
@@ -20,7 +46,8 @@
 - Group Command는 주소가 다른 장치에 개별 명령을 연속해서 보내는 방식이고 Zone 동작은 미리 구성한 그룹을 대상으로 한다.
 - Zone 지원 여부와 설정 가능 범위는 장치 명세를 확인한다.
 
-# 3. Part II: 동작 값과 저장 값
+## 3. Part II: 동작 값과 저장 값
+
 - Operating Memory는 현재 동작에 쓰는 설정값을 설명하는 개념적인 휘발성 저장 영역이다.
 - 전원을 켤 때 하드코딩 값, 핀 설정, 비휘발성 Default Store와 User Store가 동작값의 출처가 될 수 있다.
 - 이후 버스로 쓴 설정값은 해당 동작값을 갱신할 수 있다.
@@ -31,7 +58,8 @@
 - 따라서 `VOUT_COMMAND`를 한 번 쓴 것만으로 전원 재인가 뒤에도 값이 유지된다고 단정할 수 없다.
 - 전원 인가 직후 값과 STORE/RESTORE 이후 값을 분리해서 생각한다.
 
-# 4. 수치 데이터를 읽는 방법
+## 4. 수치 데이터를 읽는 방법
+
 - PMBus의 데이터 바이트를 전압이나 전류의 정수값으로 바로 읽으면 안 된다.
 - 명령별 데이터 형식과 지수 또는 변환 계수를 적용해 물리량으로 바꾼다.
 - LINEAR11은 부호가 있는 지수와 가수를 16비트 안에 담으며 입력 전압, 출력 전류, 온도 등의 표현에 쓰일 수 있다.
@@ -41,7 +69,8 @@
 - 출력 전압 명령에는 VID 같은 형식도 가능하므로 대상 장치가 지원하는 모드를 먼저 확인한다.
 - 같은 2바이트라도 명령과 모드가 다르면 의미와 단위가 달라진다.
 
-# 5. 출력 선택과 전압 제어
+## 5. 출력 선택과 전압 제어
+
 - 다중 출력 장치의 `PAGE`는 뒤따르는 명령이 적용될 출력을 고른다.
 - `PHASE`는 한 출력에 여러 전력 단계를 쓰는 장치에서 관련 단계를 선택하는 데 사용된다.
 - `VOUT_MODE`는 출력 전압 관련 수치의 형식을 알려준다.
@@ -54,7 +83,8 @@
 - 내부 SFR 주소와 PMBus 명령 코드는 같은 번호 체계가 아니며 둘의 매핑은 장치 구현에 달려 있다.
 - [[30. Notes/Protocol/Power Management/AVSBus|AVSBus]]도 지원하는 장치에서는 전압 제어권을 넘기기 전에 현재 목표값을 새 제어 경로에 반영해 전압이 불필요하게 바뀌지 않게 한다.
 
-# 6. Warning, Fault와 상태 보고
+## 6. Warning, Fault와 상태 보고
+
 - Warning은 감시값이 경고 임계값을 넘은 상태를 알리고 Fault는 보호 동작을 유발할 수 있는 이상 조건을 알린다.
 - 예를 들어 출력 과전압 경고 임계값과 출력 과전압 Fault 임계값은 서로 다른 설정이다.
 - `STATUS_BYTE`와 `STATUS_WORD`는 주요 이상 영역을 요약한다.
@@ -64,9 +94,10 @@
 - Retry 횟수와 Delay의 정확한 단위와 동작은 해당 명령 및 장치 명세에 따른다.
 - `CLEAR_FAULTS`는 기록된 Fault 상태를 지우는 명령이며 실제 이상 원인을 제거하는 명령은 아니다.
 - 따라서 Fault 분석은 `조건 발생 → 상태 비트 → 알림 → 출력 반응 → 원인 제거 → Clear/Retry` 순서로 본다.
-- 핀으로 전달되는 [[30. Notes/Power/FAULT|FAULT]] 신호가 있다면 PMBus 상태 비트와의 관계를 별도로 확인한다.
+- 핀으로 전달되는 [[30. Notes/Power/Protection/FAULT|FAULT]] 신호가 있다면 PMBus 상태 비트와의 관계를 별도로 확인한다.
 
-# 7. 지원 여부 확인과 검증 관점
+## 7. 지원 여부 확인과 검증 관점
+
 - `CAPABILITY`는 장치의 일부 인터페이스 능력을 알려준다.
 - `QUERY`는 지정한 명령의 지원 여부와 읽기·쓰기 및 데이터 형식을 확인하는 데 사용한다.
 - PMBus에 명령이 정의되어 있어도 모든 장치가 그 명령을 지원하는 것은 아니다.
@@ -75,17 +106,52 @@
 - 아날로그 전력단이 RTL 밖에 있으면 실제 전압의 시간 응답은 모델이나 별도 실측의 검증 범위로 둔다.
 - VIP가 정상 형식의 명령을 만들더라도 그 명령에 대한 기대 결과는 DUT의 기능 명세에서 가져온다.
 
-# 8. 한 흐름으로 연결하기
+## 8. 한 흐름으로 연결하기
+
 - 호스트가 PAGE를 선택하고 `VOUT_MODE`를 읽어 목표 전압의 형식을 확인한다.
 - 호스트가 `VOUT_COMMAND`를 쓰면 장치는 해당 출력의 목표값을 갱신한다.
 - 출력이 켜질 수 있는지는 `OPERATION`, `ON_OFF_CONFIG`와 하드웨어 조건이 함께 결정한다.
 - 호스트는 `READ_VOUT`과 Status 명령으로 실제 보고값과 이상 여부를 확인한다.
 - 설정을 전원 재인가 후에도 보존하려면 장치가 지원하는 STORE 동작과 저장 정책을 확인한다.
 
-# 9. 관련 노트
-- [[30. Notes/Protocol/I2C-SMBus/SMBus|SMBus]]
+## 수치 형식의 구분
+
+| 형식 | 핵심 계산·입력 |
+|---|---|
+| LINEAR11 | X=Y×2^N, 5-bit signed N·11-bit signed Y |
+| ULINEAR16 | X=Y×2^N, unsigned Y와 VOUT_MODE 지수 |
+| DIRECT | Y=(mX+b)×10^R의 계수·역변환 확인 |
+| IEEE 754 | 명령·모드가 지정한 부동소수점 표현 확인 |
+
+데이터 길이가 같다고 다른 형식의 비트를 같은 정수로 해석하지 않는다.
+지원 여부와 예외값은 해당 명령의 정의를 확인한다.
+
+# 4. 예시
+
+ULINEAR16에서 VOUT_MODE 지수가 −10이고 가수가 1024이면 전압은 1024×2^(−10)=1.0 V다.
+LINEAR11에서 지수 −2와 가수 100은 25를 나타내며 부호 확장이 필요하다.
+
+# 5. 헷갈리는 점
+
+공식 공개 안내에는 PMBus 1.5가 제시되어 있다.
+기존 본문의 공통 동작은 1.3.1 기반이며, 보유한 1.5 학습 자료와 버전별 기능을 구분한다.
+상태 Clear는 실제 Fault 원인을 제거하지 않는다.
+
+# 6. 관련 노트
+
+- [[30. Notes/Protocol/Serial/SMBus|SMBus]]
 - [[30. Notes/Protocol/Power Management/AVSBus|AVSBus]]
-- [[30. Notes/Protocol/I2C-SMBus/I2C|I2C]]
-- [[30. Notes/Power/PSI|PSI]]
-- [[30. Notes/Power/FAULT|FAULT]]
+- [[30. Notes/Protocol/Serial/I2C|I2C]]
+- [[30. Notes/Power/Control/PSI|PSI]]
+- [[30. Notes/Power/Protection/FAULT|FAULT]]
 - 이 노트의 공통 개념은 공개된 1.3.1 원문으로 확인했으며, 1.5의 세부 차이는 사용 중인 1.5 원문과 대조해야 한다.
+- [[30. Notes/Protocol/00_Protocol_Index|프로토콜 목차와 비교]]
+
+# 7. 참고자료
+
+- [PMBus published specifications](https://pmbus.org/current-specifications/)
+- [PMBus specification archives](https://pmbus.org/specification-archives/)
+- [[40_PDF/Power Management/PMBus_Part_II_Study_Guide.pdf|기존 학습 PDF]]
+
+그림은 개념을 설명하기 위해 새로 작성했다.
+기존 학습 PDF와 공개 원문 규격은 근거의 성격이 다르다.
