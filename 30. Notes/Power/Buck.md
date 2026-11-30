@@ -19,7 +19,12 @@ Buck은 스위치와 인덕터·커패시터로 입력보다 낮은 양의 DC �
 ![[_Attachment/notes-diagrams/buck.svg|1100]]
 
 그림은 비동기 Buck이며 다이오드의 Anode는 GND, Cathode는 SW다.
-ON에는 Vin→Q→L→출력, OFF에는 GND→D→L→출력으로 전류가 이어진다.
+위쪽 ON 그림은 Q가 도통할 때 Vin → Q → L → 부하 → GND로 흐르는 전류를 보여준다.
+
+아래쪽 OFF 그림은 Q가 차단돼도 GND → D → L → 부하 → GND로 이어지는 전류를 보여준다.
+
+화살표는 관습적인 전류의 방향이며 전자 이동 방향과 반대다.
+ON/OFF는 Q의 상태이고, 두 그림은 인덕터 전류가 0보다 큰 CCM 구간을 가정한다.
 C와 부하는 출력과 GND 사이에 병렬로 연결된다.
 
 # 3. 동작과 사용
