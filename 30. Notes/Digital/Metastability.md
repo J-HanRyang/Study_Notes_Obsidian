@@ -13,7 +13,7 @@ Metastability는 FF가 입력 타이밍 조건을 만족하지 못해 출력이 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/cdc.svg|1100]]
+![[_Attachment/notes-diagrams/metastability-structure.svg|550]]
 
 첫 FF에 발생할 수 있는 불안정성이 다음 단계까지 전파될 확률을 낮추기 위해 안정화 시간을 확보한다.
 소비 로직은 마지막 FF의 출력을 사용한다.
@@ -36,9 +36,30 @@ Metastability는 FF가 입력 타이밍 조건을 만족하지 못해 출력이 
 - 같은 소자 조건에서 안정화 시간이 늘면 MTBF가 증가하고 입력 전이율이나 수신 클록 주파수가 높아지면 감소한다.
 - 디지털 시뮬레이션으로는 아날로그 안정화 시간을 재현하기 어려워 CDC 구조와 배치 조건도 확인한다.
 
+
+
+
+<!-- visual-operation:start -->
+## 샘플링 경계의 변화와 안정화 시간
+
+![[_Attachment/notes-diagrams/digital-metastability-operation.svg|550]]
+
+입력이 수신 Clock Edge의 Setup·Hold 창 근처에서 바뀌면 첫 FF가 0 또는 1로 안정되는 시간이 길어질 수 있다. 위 도식의 흔들리는 선은 확률적인 아날로그 안정화 현상을 개념적으로 표현한 것이며 실제 전압 파형이나 고정 지연을 뜻하지 않는다.
+
+두 번째 FF는 다음 수신 에지에서 첫 FF의 결과를 받는다. 두 FF 사이 배선·Setup 시간 등을 빼고 남는 시간이 안정화 여유이며, 소비 로직은 첫 FF를 직접 쓰지 않고 마지막 FF 출력을 사용한다.
+<!-- visual-operation:end -->
+
 # 4. 예시
 
 수신 주기를 길게 하거나 두 FF 사이 배선을 짧게 해 안정화 시간을 늘리면 같은 소자 조건에서 MTBF가 개선된다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+2-FF를 넣고도 첫 단계 Q를 여러 로직에 분기하면 불안정성을 그대로 퍼뜨릴 수 있다. 구조 검사에서는 첫 단계의 Fan-out, 단계 사이의 조합 논리 유무와 배치 거리를 함께 확인한다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

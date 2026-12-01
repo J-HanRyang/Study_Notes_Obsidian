@@ -13,10 +13,15 @@ DrMOS는 Gate Driver와 High-side·Low-side MOSFET을 묶어 동기식 전력단
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/drmos.svg|1100]]
+![[_Attachment/notes-diagrams/drmos.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: PWM 화살표: VR Controller가 Driver에 보내는 제어 신호. VIN→SW→L은 전력 경로이며 PWM 입력선과 구분한다.
+<!-- diagram-reading:end -->
 
 PWM은 Driver로 들어가는 제어 입력이며 전력은 Vin에서 두 MOSFET의 중간 SW와 L을 통해 출력으로 흐른다.
 High-side와 Low-side의 Gate는 Driver의 별도 경로로 구동된다.
+
 
 # 3. 동작과 사용
 
@@ -37,6 +42,18 @@ High-side와 Low-side의 Gate는 Driver의 별도 경로로 구동된다.
 - 스위치가 꺼져도 인덕터 전류가 즉시 0이 되지 않는다.
 
 ## PWM과 Dead Time
+
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/power-drmos-operation.svg|550]]
+
+DrMOS는 High-side·Low-side MOSFET과 이를 구동하는 Driver를 묶은 전력단이다. VR Controller가 만든 PWM을 받아 큰 인덕터 전류의 경로를 전환한다. PWM 논리와 MOSFET Gate 전압은 같은 신호가 아니다.
+
+두 MOSFET이 동시에 켜지면 입력에서 GND로 Shoot-through 전류가 흐를 수 있다. Dead Time 동안의 바디 다이오드 도통과 손실도 있어 Dead Time은 무조건 길게 잡는 값이 아니다. Tri-state·보호 동작은 제품별로 확인한다.
+<!-- visual-operation:end -->
+
+
 
 - PWM 입력은 스위칭 의도이고 실제 High-side·Low-side Gate 출력은 Driver 내부 지연을 거쳐 만들어진다.
 - 두 MOSFET이 동시에 켜지면 입력 전원에서 GND로 큰 전류가 흐르는 Shoot-through가 생길 수 있다.
@@ -66,10 +83,19 @@ High-side와 Low-side의 Gate는 Driver의 별도 경로로 구동된다.
 - PWM 변경과 Fault가 겹칠 때 어느 경로가 우선하는지 명세에 맞춰 확인한다.
 - Phase별 Fault 보고와 전체 Rail 보호 상태를 혼동하지 않는다.
 
+
 # 4. 예시
 
 High-side ON에서 i_L이 증가하고 Low-side ON에서 감소하는 동기식 Buck 한 Phase를 생각한다.
 두 Gate 사이 Dead Time에는 Body diode가 전류를 이어받을 수 있다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+PWM 전환 전후에 HS와 LS가 모두 ON인 구간이 없는지 확인하고, 둘 다 OFF인 구간의 인덕터 전류 경로를 추적한다. 내부 전력 MOSFET이 보이지 않는 모델이라면 제공된 구동·상태 신호와 외부 SW 파형을 연결해 검증한다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

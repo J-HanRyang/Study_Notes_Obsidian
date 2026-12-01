@@ -17,11 +17,16 @@ SRAM은 전원이 유지되는 동안 재생 피드백으로 비트를 저장하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/sram.svg|1100]]
+![[_Attachment/notes-diagrams/sram.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 인버터 옆 화살표: 논리 입력이 출력으로 전달되는 방향. 전류 경로가 아니며 Q·Qbar의 재생 피드백 관계를 나타낸다.
+<!-- diagram-reading:end -->
 
 두 인버터를 교차 연결한 Q/Qbar 저장 노드에 접근 NMOS 두 개를 더한 6T Cell이다.
 WL이 켜지면 BL·BLbar를 통해 읽고 쓸 수 있다.
 인버터 각각이 2개의 MOSFET이므로 전체 6T다.
+
 
 # 3. 동작과 사용
 
@@ -56,15 +61,36 @@ WL이 켜지면 BL·BLbar를 통해 읽고 쓸 수 있다.
 - 두 포트가 있다면 포트별 우선순위와 Collision 정책을 확인한다.
 - Scoreboard의 기대값은 선택된 Collision 정책에 맞춰 만든다.
 
+
+
+
+<!-- visual-operation:start -->
+## 주소와 제어 조건을 함께 확인
+
+![[_Attachment/notes-diagrams/memory-sram-operation.svg|550]]
+
+SRAM 셀은 전원이 유지되는 동안 교차 결합 인버터의 상태를 보존한다. DRAM처럼 주기적인 Refresh는 필요하지 않지만 실제 SRAM Macro의 읽기·쓰기 지연과 제어 조건은 반드시 따라야 한다.
+
+동기식 SRAM은 정해진 에지에서 주소와 제어를 받으며 출력 유효 시점도 그 계약에 따른다. 비동기 SRAM은 주소·Enable 변화와 접근 시간을 기준으로 읽으므로 두 인터페이스를 혼동하지 않는다.
+<!-- visual-operation:end -->
+
 # 4. 예시
 
 32-bit Word 메모리에서 Byte Enable=0001로 쓰면 허용된 주소·극성 조건에서 하위 8비트만 갱신한다.
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+Byte Mask가 있는 32-bit SRAM에서 한 Byte만 쓰면 나머지 세 Byte는 기존 값을 유지해야 한다. 같은 주소의 동시 Read/Write는 Read-first·Write-first·No-change 중 구현된 계약을 먼저 정하고 비교한다.
+<!-- visual-example:end -->
 
 ## 복습 질문
 
 - SRAM에 Refresh가 필요하지 않은 이유는 무엇인가?
 - Byte Address를 Word Address로 바꿀 때 하위 비트는 어떻게 처리되는가?
 - Read-During-Write 결과가 예상과 다르면 먼저 어떤 명세를 확인해야 하는가?
+
 
 # 5. 헷갈리는 점
 

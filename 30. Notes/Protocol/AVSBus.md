@@ -14,11 +14,16 @@ PMBus 설정·상태 관리와 함께 쓸 수 있지만 별도 신호와 프레�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/avsbus.svg|1100]]
+![[_Attachment/notes-diagrams/avsbus.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: Clock·Command Data →: Controller에서 Target으로 전송. Target Data ←: Target이 응답·Read 데이터·상태를 반환.
+<!-- diagram-reading:end -->
 
 Controller는 AVS_Clock과 AVS_CData를 보내고 Target은 AVS_TData로 응답한다.
 PMBus Part III Rev.1.5의 AVSBus 동작을 설명한다.
 Controller 1개와 Target 1개가 전용 Point-to-point Link로 연결되고 한 Target 안의 여러 출력은 Rail Selector로 고른다.
+
 
 # 3. 동작과 사용
 
@@ -64,6 +69,18 @@ Controller sub-frame의 CRC 검증이 성공했을 때도 Counter를 초기화�
 
 ## 응답과 상태
 
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/protocol-avsbus-operation.svg|550]]
+
+AVSBus의 전압 명령은 디지털 목표값을 전달한다. CRC가 맞다는 것은 비트열 검사 결과이며 명령의 제어권·Rail·범위가 유효한지는 추가로 판단해야 한다.
+
+Write-and-Hold는 보류값을, Commit은 적용 시점을 구분하게 한다. 정상 응답이 있어도 실제 전압은 전력단의 Slew와 부하 조건에 따라 나중에 도달한다. 2-wire 구성에는 반환 응답 경로가 없다는 한계도 함께 읽는다.
+<!-- visual-operation:end -->
+
+
+
 TargetAck는 해당 명령에 대한 결과이고 StatusResponse는 요약 상태다.
 Idle에서 시작하는 첫 Controller sub-frame과 함께 보이는 상태 전용 응답에는 현재 명령의 ACK가 아직 포함되지 않는 경우가 있다.
 응답을 모두 같은 위치의 ACK로 읽지 말고 Frame의 시작 문맥과 종류를 구분한다.
@@ -83,12 +100,21 @@ Target 반환 Data의 Capture는 Part III 1.5에서 Controller의 Falling 또는
 실제 Pad에서 Setup·Hold와 왕복 배선 지연을 확인하며 두 장치의 Clock Edge를 같은 시각으로 가정하지 않는다.
 CRC 오류·Rail 선택 오류·제어권 없는 Write·Resynchronization·Reset 도중 전송을 서로 다른 시나리오로 검증한다.
 
+
 # 4. 예시
 
 현재 적용값이 0.9 V인 Rail에 1.0 V를 보류시키는 예를 생각한다.
 Write-and-Hold 뒤에는 보류값만 바뀌고 Commit 뒤에는 적용 목표가 바뀌는지 확인한다.
 그다음 출력 모델의 Slew와 Settled를 확인한다.
 2-wire 구성에서는 반환 ACK가 없으므로 3-wire와 같은 완료 관찰을 가정하면 안 된다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+현재 0.9 V인 Rail의 보류값을 1.0 V로 바꾸고 Commit 전후를 비교한다. 보류 Register 변경, 적용 목표 변경, 측정 출력 변경을 서로 다른 관찰점으로 둔다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

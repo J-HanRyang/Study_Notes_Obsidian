@@ -13,10 +13,15 @@ VR Controller는 목표 전압과 감지값을 비교하고 PWM·Phase를 조절
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/vr.svg|1100]]
+![[_Attachment/notes-diagrams/vr.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 위쪽 화살표: VID 명령과 PWM 제어 신호 전달. 아래 귀환선: 실제 출력 전압을 Controller에 돌려주는 감지 경로.
+<!-- diagram-reading:end -->
 
 명령은 목표값을 바꾸고 피드백은 현재 출력을 알려 준다.
 Controller가 전력단을 제어하는 경로와 출력에서 되돌아오는 감지 경로를 분리해 읽는다.
+
 
 # 3. 동작과 사용
 
@@ -51,6 +56,18 @@ Controller가 전력단을 제어하는 경로와 출력에서 되돌아오는 �
 
 ## VID와 Slew Rate
 
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/power-vr-controller-operation.svg|550]]
+
+VR Controller는 목표 전압 명령을 실제 전력단 제어로 연결한다. 명령을 정상 수신한 시점, 내부 목표값을 갱신한 시점, 출력이 목표에 도달한 시점은 서로 다르다.
+
+부하가 갑자기 커지면 출력 커패시터가 먼저 전류 차이를 공급하고 전압이 처질 수 있다. 이후 루프가 인덕터 전류를 늘려 새 부하에 대응한다. 통신 ACK만으로 이 아날로그 과정을 검증했다고 할 수 없다.
+<!-- visual-operation:end -->
+
+
+
 - VID 코드는 요청 전압을 나타내며 실제 환산값은 사용하는 SVI3 개정판과 장치 설정을 따른다.
 - VID가 바뀌면 Controller는 목표 전압을 갱신하고 출력은 지정된 Slew Rate에 따라 이동한다.
 - Slew Rate는 단위 시간당 출력 전압 변화 속도다.
@@ -74,10 +91,19 @@ Controller가 전력단을 제어하는 경로와 출력에서 되돌아오는 �
 - VID 변경과 Phase 추가·제거가 겹칠 때 응답 순서와 출력 허용 범위를 검증한다.
 - Fault가 발생하면 명령 응답, PWM 차단, 상태 보고가 각각 언제 일어나는지 구분한다.
 
+
 # 4. 예시
 
 VID=1.0 V이고 R_LL=1 mΩ, Iload=50 A인 단순 Load-line 예에서는 정상상태 목표가 0.95 V다.
 부하가 갑자기 바뀔 때의 일시 Droop과 이 정상상태 값을 구분한다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+0.9 V에서 1.0 V로 목표를 바꿨다면 명령 응답, 내부 Target 변화, Slew, 정착을 순서대로 기록한다. Load-line이 적용된 회로라면 부하 전류에 따른 정상 목표 보정도 함께 계산한다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

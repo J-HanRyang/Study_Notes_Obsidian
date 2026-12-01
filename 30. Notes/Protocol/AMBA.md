@@ -13,16 +13,25 @@ AMBA는 SoC 내부의 CPU·메모리·주변장치를 연결하기 위한 Arm의
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/amba.svg|1100]]
+![[_Attachment/notes-diagrams/amba.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 화살표: 요청이 전달되는 인터페이스의 연결 방향. 실제 Read 데이터와 완료·오류 응답은 반대 방향으로 돌아온다.
+<!-- diagram-reading:end -->
 
 CPU 요청은 Interconnect의 주소 해석을 거쳐 SRAM 또는 APB Bridge로 간다.
 Bridge는 상위 버스 전송을 APB의 SETUP·ACCESS로 바꾸고 주소에 맞는 GPIO·UART·Timer를 선택한다.
 그림의 선은 인터페이스 연결을 요약하며 모든 신호를 하나의 물리 선으로 묶었다는 뜻은 아니다.
 
-![[_Attachment/notes-diagrams/amba-multimaster.svg|1100]]
+![[_Attachment/notes-diagrams/amba-multimaster.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 화살표: CPU·DMA의 요청이 Slave 쪽으로 전달되는 방향. 같은 Slave를 동시에 요청하면 Interconnect가 사용 순서를 정한다.
+<!-- diagram-reading:end -->
 
 CPU와 DMA가 서로 다른 Slave를 접근하는 경우와 같은 Slave를 두고 경쟁하는 경우를 나누어 본다.
 별도 경로의 병렬 처리 가능 여부는 Interconnect 구현과 Slave의 수락 능력에 달려 있다.
+
 
 # 3. 동작과 사용
 
@@ -63,10 +72,31 @@ AHB-Lite는 한 버스 구간에서 단일 Master를 가정하지만 여러 Mast
 - Register의 Reset 값, RW·RO·W1C 속성, 예약 주소와 IRQ 부작용은 주변장치 명세다.
 - 버스가 정상 완료됐다는 사실과 주변장치 기능이 올바르다는 사실을 나누어 검증한다.
 
+
+
+
+<!-- visual-operation:start -->
+## 고속 경로와 제어 Register 경로
+
+![[_Attachment/notes-diagrams/protocol-amba-operation.svg|550]]
+
+AMBA는 하나의 신호 규격 이름이 아니라 AXI·AHB·APB 등을 포함하는 인터페이스 계열이다. 고속 데이터 경로와 단순한 주변장치 Register 경로는 필요한 처리량과 제어 복잡도가 다르다.
+
+Bridge는 주소만 전달하는 전선이 아니라 양쪽 프로토콜의 단계·대기·응답을 연결한다. 주소 Decode로 대상을 찾는 것과 여러 요청자의 동시 접근을 중재하는 것은 별개의 기능이다.
+<!-- visual-operation:end -->
+
 # 4. 예시
 
 CPU가 GPIO 출력값을 1로 쓰는 예에서는 상위 요청, Bridge의 APB 전송, GPIO Register 갱신, 실제 출력 핀 변화를 차례로 연결한다.
 APB Monitor는 완료된 Write를 관찰하고 Scoreboard는 허용된 Register 속성에 따라 기대값을 갱신한다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+CPU가 제어 Register를 쓰고 DMA가 메모리로 데이터를 옮기는 시스템을 생각한다. 같은 AMBA 기반이어도 주변장치 쪽은 APB, 메모리 쪽은 더 높은 처리량의 인터페이스를 사용할 수 있다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

@@ -14,10 +14,15 @@ SVID는 Intel 프로세서가 VR에 VID·전력 상태를 요청하고 Register 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/svid.svg|1100]]
+![[_Attachment/notes-diagrams/svid.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: VCLK·VDIO·ALERT# 라벨이 각 배선의 신호 이름이다. VDIO는 요청 때 CPU가, 응답 때 선택된 VR이 구동한다.
+<!-- diagram-reading:end -->
 
 CPU가 VCLK를 제공하고 VDIO는 요청·응답 구간에 따라 구동 주체가 바뀐다.
 ALERT#는 별도의 공유 알림선이며 누가 원인을 만들었는지는 상태 읽기로 확인한다.
+
 
 # 3. 동작과 사용
 
@@ -73,6 +78,18 @@ VID 값은 실제 단위 전압으로 환산하고, 응답 성공과 출력 안�
 
 ## 요청과 응답의 단계
 
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/protocol-svid-operation.svg|550]]
+
+요청과 응답이 공유 VDIO를 사용하므로 송신 주체가 바뀌는 구간이 필요하다. CPU가 구동을 계속한 채 VR이 반대 값을 구동하면 응답 비트를 올바르게 관측할 수 없다.
+
+응답 수락 뒤에는 명령 종류에 따라 Register 효과나 전압 전환이 진행된다. 공유 ALERT#는 여러 원인이 합쳐질 수 있어 핀 LOW만으로 장치와 원인을 모두 알 수 없다.
+<!-- visual-operation:end -->
+
+
+
 | 단계 | 구동·해석 |
 |---|---|
 | CPU 요청 | START·Rail 주소·명령·Payload·Parity·END |
@@ -97,10 +114,19 @@ VID 값은 실제 단위 전압으로 환산하고, 응답 성공과 출력 안�
 이는 주소 우선순위 중재가 아니라 같은 응답 슬롯의 비트별 LOW 우선 합성이다.
 All-Call에서 10b가 보여도 응답하지 않은 장치의 11b는 결과를 바꾸지 않으므로 모든 예정 대상의 참여를 단정할 수 없다.
 
+
 # 4. 예시
 
 SetVID 요청 뒤 정상 응답을 받더라도 전압 전환 완료는 별도 상태로 확인한다.
 ALERT#가 LOW이면 대상 VR의 Status를 읽고 원인을 처리하며 다른 VR의 알림이 남아 있는지도 본다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+SetVID를 수락한 시각과 출력이 목표 전압 범위 안에서 안정된 시각을 따로 측정한다. All-Call의 합성 응답은 개별 Rail의 결과를 모두 복원해 주지 않으므로 대상별 상태 확인이 필요할 수 있다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

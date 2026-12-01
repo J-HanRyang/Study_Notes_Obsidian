@@ -13,15 +13,24 @@ I2C는 SCL과 SDA를 여러 장치가 공유하며 주소로 대상을 선택하
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/open-drain.svg|1100]]
+![[_Attachment/notes-diagrams/open-drain.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: ON이면 해당 NMOS가 BUS 전류를 GND로 흘린다. OFF는 선 해제이며, 다른 장치와 풀업이 실제 BUS 값을 정한다.
+<!-- diagram-reading:end -->
 
 SCL과 SDA에 각각 이 Open-Drain 공유선 구조를 적용한다.
 한 장치가 LOW를 구동하면 다른 장치가 해제해도 실제 선은 LOW다.
 주소·데이터·ACK의 구동 주체가 시간에 따라 바뀐다.
 
-![[_Attachment/notes-diagrams/read-word.svg|1100]]
+![[_Attachment/notes-diagrams/read-word.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 칸은 왼쪽부터 전송 순서이고 Master/Slave는 구동 주체다. Master=Controller, Slave=Target이며 ACK 주체는 구간마다 바뀐다.
+<!-- diagram-reading:end -->
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
+
 
 # 3. 동작과 사용
 
@@ -37,7 +46,11 @@ SCL과 SDA에 각각 이 Open-Drain 공유선 구조를 적용한다.
 - 이 노트는 기본적인 **7-bit 주소, Standard/Fast/Fast-mode Plus 공유 버스**를 중심으로 다룬다.
 - 10-bit 주소와 Hs/UFm의 세부 동작은 별도 범위다.
 
-![[_Attachment/notes-diagrams/i2c-topology.svg|1100]]
+![[_Attachment/notes-diagrams/i2c-topology.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 검은 점은 전기적 접속이며 점 없는 선 교차는 접속이 아니다. SCL·SDA는 각각 풀업을 가진 별도 공유선이다.
+<!-- diagram-reading:end -->
 
 SCL과 SDA에는 각각 풀업이 연결된다.
 여러 보드의 풀업이 병렬이면 합성 저항으로 전류와 상승 시간을 계산한다.
@@ -60,7 +73,11 @@ SCL과 SDA에는 각각 풀업이 연결된다.
 | Repeated START: Sr | HIGH | STOP 없이 다시 START 조건 생성 |
 | 일반 데이터 비트 | HIGH인 동안 안정 | LOW 구간에서 다음 비트 준비 |
 
-![[_Attachment/notes-diagrams/i2c-wave.svg|1100]]
+![[_Attachment/notes-diagrams/i2c-wave.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 점선 START·STOP: SCL HIGH에서 SDA가 변하는 시점. 일반 Data는 SCL HIGH 구간에 안정되어 있어야 한다.
+<!-- diagram-reading:end -->
 
 데이터 비트는 SCL HIGH 동안 안정하고 START·STOP은 SCL HIGH에서 SDA가 전환하는 조건이다.
 
@@ -89,6 +106,18 @@ SCL과 SDA에는 각각 풀업이 연결된다.
 - [[30. Notes/Communication/NACK|NACK]]
 
 ## Register 읽기 예시
+
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/protocol-i2c-operation.svg|550]]
+
+첫 구간에서 Controller는 Register 위치를 보내고, Repeated START 뒤에는 같은 Target을 Read 방향으로 선택한다. 주소 바이트의 ACK는 Target이 구동하고 Read 데이터의 ACK/NACK는 Controller가 구동한다.
+
+그림의 칸은 전송 필드이며 폭은 실제 Clock 개수에 비례하지 않는다. S는 START, Sr은 Repeated START다. 마지막 Data 뒤의 NACK와 STOP는 Controller가 만든다. Register 선택 방식은 장치별 계약을 따른다.
+<!-- visual-operation:end -->
+
+
 
 - 7-bit 주소 `0x50`, 내부 Register 주소 `0x10`을 선택하고 한 바이트를 읽는 장치를 가정한다.
 - **Register 주소의 길이와 동작은 장치가 정의하며 I2C 공통 규칙은 아니다.**
@@ -122,7 +151,11 @@ S | 0xA0 | A_T | 0x10 | A_T | Sr | 0xA1 | A_T | DATA | N_C | P
 2. 준비된 Controller부터 해제하지만 모두 해제해야 실제 SCL이 HIGH가 된다.
 3. 가장 먼저 HIGH 시간을 마친 Controller가 다음 LOW를 시작한다.
 
-![[_Attachment/notes-diagrams/stretch.svg|1100]]
+![[_Attachment/notes-diagrams/stretch.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: Release=1은 능동 HIGH 구동이 아니라 출력 해제 의도다. 모든 장치가 해제해야 실제 SCL이 HIGH가 된다.
+<!-- diagram-reading:end -->
 
 - 결과적으로 LOW는 가장 긴 LOW 시간, HIGH는 가장 짧은 HIGH 시간의 영향을 받는다.
 - Duty가 50%일 필요는 없지만 타이밍 조건은 지켜야 한다.
@@ -135,7 +168,11 @@ S | 0xA0 | A_T | 0x10 | A_T | Sr | 0xA1 | A_T | DATA | N_C | P
 - 동시에 시작한 Controller들은 SCL이 HIGH일 때 자신이 보낸 비트와 실제 SDA를 비교한다.
 - **1을 의도했는데 0을 읽은 Controller가 중재에서 패배한다.**
 
-![[_Attachment/notes-diagrams/arbitration.svg|1100]]
+![[_Attachment/notes-diagrams/arbitration.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 표의 1·0은 송신 의도와 실제 SDA 논리값이다. A는 1을 의도하고 실제 0을 읽은 비트에서 송신을 중단한다.
+<!-- diagram-reading:end -->
 
 A와 B가 처음 다른 세 번째 비트에서 A가 1을 의도했지만 실제 0을 읽어 패배한다.
 이후 SDA는 승자의 전송을 따른다.
@@ -207,6 +244,7 @@ $$R_{p,max}\approx\frac{t_{r,max}}{0.8473C_b}$$
 - 필요한 데이터 검사는 장치 프로토콜이나 상위 계층에서 추가한다.
 - [[30. Notes/Protocol/SMBus|SMBus]]는 PEC 같은 관리 규칙을 별도로 정의한다.
 
+
 # 4. 예시
 
 주소 0x50의 Register 0x10을 한 바이트 읽는 장치 예에서는 0xA0·0x10을 쓰고 Sr 뒤 0xA1로 방향을 바꾼다.
@@ -219,6 +257,14 @@ Target이 보낸 마지막 데이터에는 Controller가 NACK한 뒤 STOP한다.
 3. Read 마지막 NACK와 오류 NACK를 구분한다.
 4. 긴 LOW가 정상 Clock, Stretching, 동기화, stuck 중 무엇인지 판단한다.
 5. 동시 접근 시 최초로 다른 비트와 패배자의 동작을 확인한다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+여러 바이트를 읽는 경우 마지막 이전의 데이터 뒤에는 ACK, 마지막 데이터 뒤에는 NACK를 둔다. Target은 데이터를 보내는 쪽이고 Controller는 Clock 생성과 수신 종료를 담당한다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

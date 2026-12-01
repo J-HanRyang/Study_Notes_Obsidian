@@ -13,10 +13,15 @@ Handshake CDC는 송신 요청과 수신 확인을 동기화해 한 건의 데�
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/handshake.svg|1100]]
+![[_Attachment/notes-diagrams/handshake.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: REQ↑·ACK↑는 각 신호가 LOW에서 HIGH로 바뀌는 사건이다. REQ↓·ACK↓는 HIGH에서 LOW로 바뀌는 사건이다.
+<!-- diagram-reading:end -->
 
 4-phase 예에서 REQ 상승, ACK 상승, REQ 하강, ACK 하강을 순서대로 처리한다.
 제어만 각각 동기화하고 데이터는 캡처가 끝날 때까지 안정되게 유지한다.
+
 
 # 3. 동작과 사용
 
@@ -34,10 +39,31 @@ Handshake CDC는 송신 요청과 수신 확인을 동기화해 한 건의 데�
 - 100 ns마다 도착하고 한 건에 120 ns가 걸리면 초당 입력 1,000만 건이 처리량 약 833만 건을 넘는다.
 - 이 속도가 지속되면 유한한 버퍼도 가득 차므로 송신을 늦추거나 처리량을 높여야 한다.
 
+
+
+
+<!-- visual-operation:start -->
+## 요청을 유지하고 응답을 기다린다
+
+![[_Attachment/notes-diagrams/digital-handshake-cdc-operation.svg|550]]
+
+그림은 4-phase 레벨 Handshake의 개념 순서다. 송신측이 데이터를 안정시킨 뒤 req를 올리고 수신측의 ack가 돌아올 때까지 새 데이터로 바꾸지 않는다. req와 ack는 각각 반대 도메인으로 동기화해야 한다.
+
+요청 상승, 응답 상승, 요청 하강, 응답 하강이 한 건의 왕복을 만든다. 그림의 칸은 인과 순서를 나타내며 서로 다른 클록의 동일 주기를 뜻하지 않는다. data 유지 행의 HIGH는 논리 데이터 1이 아니라 보존 구간이다.
+<!-- visual-operation:end -->
+
 # 4. 예시
 
 송신자가 DATA=0x5A를 고정하고 REQ를 올린다.
 수신자가 동기화된 REQ를 보고 DATA를 캡처한 뒤 ACK를 올리면 송신자가 전송 완료를 알 수 있다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+이전 요청의 ack가 아직 돌아오지 않았는데 데이터 버스를 덮어쓰면 수신측이 어느 요청의 데이터인지 보장하기 어렵다. Busy 동안의 새 요청은 대기·큐 저장·거절 중 정해진 정책으로 처리한다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

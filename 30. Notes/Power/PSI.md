@@ -13,10 +13,15 @@ cssclasses:
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/power-sequence.svg|1100]]
+![[_Attachment/notes-diagrams/power-sequence.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 위쪽 화살표: Main이 보내는 시작 요청. 아래쪽 화살표: Sub가 돌려주는 준비·상태 응답.
+<!-- diagram-reading:end -->
 
 그림은 Main/Sub 사이 요청과 준비 확인을 나눈 개념 모델이다.
 실제 신호 이름·극성·핀 수·SPMI 사용 여부를 확정한 연결도는 아니다.
+
 
 # 3. 동작과 사용
 
@@ -47,10 +52,31 @@ cssclasses:
 - Reset 이후 시퀀스 재시작 조건을 확인한다.
 - 디지털 상태 신호로 확인할 수 있는 범위와 실제 전압 측정이 필요한 범위를 구분한다.
 
+
+
+
+<!-- visual-operation:start -->
+## Main/Sub PMIC 문맥을 먼저 확인
+
+![[_Attachment/notes-diagrams/power-psi-operation.svg|550]]
+
+이 노트의 PSI는 Main/Sub PMIC 사이의 Power Sequence Interface 문맥이다. SVI3의 Power State 관련 PSI 명령과 약자가 같더라도 같은 프로토콜이라고 해석하지 않는다.
+
+그림은 역할 구분을 위한 개념도이며 아직 확인하지 않은 신호 수, 비트 배치, ACK 극성이나 Timeout을 확정한 사양이 아니다. 설명을 구체화하려면 해당 제품 명세의 신호 방향과 상태 전이표가 먼저 필요하다.
+<!-- visual-operation:end -->
+
 # 4. 예시
 
 Main의 시작 요청 뒤 Sub의 Ready가 확인되어야 다음 Rail을 켜는 구조를 가정한다.
 Sub Fault나 Ready 지연이 있으면 정해진 분기로 이동해야 한다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+전원 Enable, 정상 완료, 오류 발생이라는 세 사건을 구분해 시나리오를 적는다. 실제 명령 코드와 응답 형식이 확인되기 전에는 임의의 바이트열을 정답으로 만들지 않는다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

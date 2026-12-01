@@ -13,10 +13,15 @@ Push-Pull은 전원 쪽과 GND 쪽 경로로 HIGH와 LOW를 모두 능동 구동
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/inverter.svg|1100]]
+![[_Attachment/notes-diagrams/inverter.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: PMOS와 NMOS의 Gate는 Vin에, Drain은 Vout에 연결된다. 동그라미는 PMOS Gate 표시이며 화살표가 아니다.
+<!-- diagram-reading:end -->
 
 그림의 CMOS 출력단이 대표적인 예다.
 상단 PMOS가 출력을 충전하고 하단 NMOS가 방전하며 두 경로가 동시에 강하게 켜지지 않게 한다.
+
 
 # 3. 동작과 사용
 
@@ -56,6 +61,18 @@ Push-Pull은 전원 쪽과 GND 쪽 경로로 HIGH와 LOW를 모두 능동 구동
 
 ## 두 출력을 묶으면
 
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/circuit-push-pull-operation.svg|550]]
+
+상단 경로는 전류를 공급하고 하단 경로는 전류를 흡수한다. 두 경로를 바꾸어 부하 정전용량을 직접 충전·방전하므로 HIGH도 외부 저항에만 의존하지 않는다.
+
+두 Push-Pull 출력을 묶어 한쪽은 HIGH, 다른 쪽은 LOW로 만들면 VDD에서 GND로 큰 충돌 전류가 흐를 수 있다. 공유 가능한 Open-Drain과 같은 방법으로 병렬 연결하지 않는다.
+<!-- visual-operation:end -->
+
+
+
 - Push-Pull에서는 A의 전원 경로와 B의 GND 경로 사이로 큰 전류가 흐를 수 있다.
 - 충돌 시 전압도 올바른 논리값이라고 보장할 수 없다.
 
@@ -79,16 +96,25 @@ Push-Pull은 전원 쪽과 GND 쪽 경로로 HIGH와 LOW를 모두 능동 구동
 - 전압이 다른 장치를 연결할 때는 입력 허용 전압과 논리 임계값을 확인한다.
 - 한 출력단 내부의 순간적인 상·하단 동시 도통과, 외부 출력끼리의 충돌은 구분한다.
 
+
 # 4. 예시
 
 한 출력이 HIGH를 구동하고 다른 출력이 같은 선에서 LOW를 구동하면 전원-GND 사이 충돌 전류가 흐를 수 있다.
 공유선에서는 출력 Enable과 Turnaround 계약이 필요하다.
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+서로 다른 두 GPIO를 연결해 하나는 1, 다른 하나는 0을 출력하는 경우를 생각한다. 이상적인 논리값이 중재되어 자동으로 하나가 이기는 구조가 아니라 출력단끼리 충돌하는 연결이다.
+<!-- visual-example:end -->
 
 ## 복습
 
 1. HIGH 구동과 출력 해제는 어떻게 다른가?
 2. Push-Pull 두 개가 서로 다른 값을 내면 전류가 어디로 흐르는가?
 3. Open-Drain에서는 여러 장치가 같은 선을 사용할 수 있는 이유가 무엇인가?
+
 
 # 5. 헷갈리는 점
 

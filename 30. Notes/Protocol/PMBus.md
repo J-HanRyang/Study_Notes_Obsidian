@@ -13,14 +13,23 @@ PMBus는 전력 변환 장치의 설정·측정·상태·보호를 관리하는 
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/power-buses.svg|1100]]
+![[_Attachment/notes-diagrams/power-buses.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: Command·Response 화살표: 요청·응답 정보의 전달 방향. 아래쪽 측정값 귀환은 실제 Rail 상태를 보고하는 경로다.
+<!-- diagram-reading:end -->
 
 Host 명령, VR 목표값, PWM 전력단, 실제 Rail 측정값을 구분한다.
 PMBus 명령은 주로 설정과 상태 관리를 맡고 전력단의 아날로그 응답과 동일한 시간축으로 완료되지 않는다.
 
-![[_Attachment/notes-diagrams/vr.svg|1100]]
+![[_Attachment/notes-diagrams/vr.svg|550]]
+
+<!-- diagram-reading:start -->
+그림 읽기: 위쪽 화살표: VID 명령과 PWM 제어 신호 전달. 아래 귀환선: 실제 출력 전압을 Controller에 돌려주는 감지 경로.
+<!-- diagram-reading:end -->
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
+
 
 # 3. 동작과 사용
 
@@ -62,6 +71,18 @@ PMBus 명령은 주로 설정과 상태 관리를 맡고 전력단의 아날로�
 - 전원 인가 직후 값과 STORE/RESTORE 이후 값을 분리해서 생각한다.
 
 ## 수치 데이터를 읽는 방법
+
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/protocol-pmbus-operation.svg|550]]
+
+PMBus는 SMBus 전송 위에서 전원장치의 설정과 상태 의미를 정의한다. 받은 두 바이트를 무조건 정수 전압으로 해석하면 안 되고 해당 명령이 사용하는 형식과 모드를 먼저 확인해야 한다.
+
+LINEAR11은 한 Word에 지수와 가수를 함께 담고 LINEAR16 전압은 별도로 정해진 지수 정보를 사용한다. Direct도 계수가 필요하다. Page 선택 상태와 바이트 순서, Signed 확장을 함께 추적한다.
+<!-- visual-operation:end -->
+
+
 
 - PMBus의 데이터 바이트를 전압이나 전류의 정수값으로 바로 읽으면 안 된다.
 - 명령별 데이터 형식과 지수 또는 변환 계수를 적용해 물리량으로 바꾼다.
@@ -129,10 +150,19 @@ PMBus 명령은 주로 설정과 상태 관리를 맡고 전력단의 아날로�
 데이터 길이가 같다고 다른 형식의 비트를 같은 정수로 해석하지 않는다.
 지원 여부와 예외값은 해당 명령의 정의를 확인한다.
 
+
 # 4. 예시
 
 ULINEAR16에서 VOUT_MODE 지수가 −10이고 가수가 1024이면 전압은 1024×2^(−10)=1.0 V다.
 LINEAR11에서 지수 −2와 가수 100은 25를 나타내며 부호 확장이 필요하다.
+
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+LINEAR11에서 지수 N=−2, 가수 Y=100이라면 값은 Y·2^N=25다. 이 물리량의 단위는 명령이 결정한다. 이를 LINEAR16 전압 Word에 그대로 적용하거나 지수 비트를 Unsigned로 읽지 않는다.
+<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

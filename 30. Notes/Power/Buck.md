@@ -16,12 +16,18 @@ Buck은 스위치와 인덕터·커패시터로 입력보다 낮은 양의 DC �
 
 # 2. 구조와 그림
 
-![[_Attachment/notes-diagrams/buck.svg|1100]]
+**Q ON 회로**
+
+![[_Attachment/notes-diagrams/buck-on.svg|550]]
+
+**Q OFF 회로**
+
+![[_Attachment/notes-diagrams/buck-off.svg|550]]
 
 그림은 비동기 Buck이며 다이오드의 Anode는 GND, Cathode는 SW다.
-위쪽 ON 그림은 Q가 도통할 때 Vin → Q → L → 부하 → GND로 흐르는 전류를 보여준다.
+ON 그림은 Q가 도통할 때 Vin → Q → L → 부하 → GND로 흐르는 전류를 보여준다.
 
-아래쪽 OFF 그림은 Q가 차단돼도 GND → D → L → 부하 → GND로 이어지는 전류를 보여준다.
+OFF 그림은 Q가 차단돼도 GND → D → L → 부하 → GND로 이어지는 전류를 보여준다.
 
 화살표는 관습적인 전류의 방향이며 전자 이동 방향과 반대다.
 ON/OFF는 Q의 상태이고, 두 그림은 인덕터 전류가 0보다 큰 CCM 구간을 가정한다.
@@ -37,6 +43,18 @@ C와 부하는 출력과 GND 사이에 병렬로 연결된다.
 - 동기식 Buck은 다이오드 경로 대신 Low-side MOSFET을 사용하며 [[30. Notes/Power/DrMOS|DrMOS]]가 두 MOSFET과 Gate Driver를 묶을 수 있다.
 
 ## 한 주기의 동작
+
+<!-- visual-operation:start -->
+**동작 그림**
+
+![[_Attachment/notes-diagrams/power-buck-operation.svg|550]]
+
+스위치가 ON이면 인덕터 양단에 Vin−Vo가 걸려 전류가 증가한다. OFF에서는 다이오드나 동기 정류 소자가 전류 경로를 이어 주고 인덕터 전압이 −Vo가 되어 전류가 감소한다. OFF를 전류가 0인 상태로 읽으면 안 된다.
+
+출력 평균이 일정한 정상상태에서는 주기마다 늘어난 전류와 줄어든 전류가 같아진다. 그 Volt-second 평형에서 Vo=D·Vin이 나온다. 아래 파형은 0 A 위에서 움직이는 CCM의 개념도다.
+<!-- visual-operation:end -->
+
+
 
 | 상태 | 인덕터 전류 경로 | 인덕터 전압 | 전류 변화 |
 |---|---|---|---|
@@ -55,16 +73,33 @@ C와 부하는 출력과 GND 사이에 병렬로 연결된다.
 - DCM에서는 출력이 듀티만으로 정해지지 않는다.
 - 출력의 [[30. Notes/Power/Ripple|Ripple]]과 시동 과도응답은 구분한다.
 
+
 # 4. 예시
 
 Vin=12 V, D=0.25인 이상적 CCM이면 Vout=3 V다.
 L=10 µH, f=500 kHz라면 ON 0.5 µs 동안 Δi_L=(12−3)×0.5 µs/10 µH=0.45 A다.
+
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+12 V를 3 V로 낮추는 이상적 Buck에서 D=0.25다. 500 kHz, L=10 µH라면 ON 0.5 µs에 0.45 A 증가하고 OFF 1.5 µs에 0.45 A 감소한다. 이 계산으로 ON/OFF 경사와 주기 평형을 함께 확인한다.
+<!-- visual-example:end -->
 
 ## 복습
 
 - ON과 OFF에서 인덕터 전류 경로를 각각 그릴 수 있는가?
 - OFF 때 부하에 에너지를 공급하는 경로를 설명할 수 있는가?
 - 같은 듀티에서도 CCM과 DCM의 결과가 달라지는 이유는 무엇인가?
+
+
+<!-- visual-worked:start -->
+## 전류 변화량을 파형과 연결
+
+![[_Attachment/notes-diagrams/buck-worked.svg|550]]
+
+세로축은 주기 시작 전류를 뺀 변화량이다. 따라서 그림의 0은 실제 인덕터 전류 0 A가 아니다. ON 0.5 µs의 +0.45 A와 OFF 1.5 µs의 −0.45 A가 상쇄된다.
+<!-- visual-worked:end -->
 
 # 5. 헷갈리는 점
 
