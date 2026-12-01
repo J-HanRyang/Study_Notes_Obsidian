@@ -26,7 +26,6 @@ FAULT는 PMIC의 이상을 외부에 알리는 신호 또는 상태를 뜻하며
 그림은 여러 PMIC가 Active-low Open-Drain FAULT#를 공유하는 경우에도 적용된다.
 각 NMOS의 LOW 구동 의도와 실제 공유선 전압을 따로 관찰한다.
 
-
 # 3. 동작과 사용
 
 ## Open-Drain과의 관계
@@ -52,9 +51,6 @@ FAULT는 PMIC의 이상을 외부에 알리는 신호 또는 상태를 뜻하며
 - Fault 해제와 재시도 후 상태 전이가 명세에 맞는지 확인한다.
 - [[30. Notes/Protocol/PMBus|PMBus]] Status가 있다면 핀 FAULT와 상태 레지스터의 관계를 따로 확인한다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 검출·핀 알림·복구를 분리
 
@@ -69,8 +65,6 @@ FAULT는 이상 상태를 나타내는 기능 또는 신호 이름이며 물리 
 
 PMIC A가 Fault를 해제해도 B가 계속 FAULT#를 주장하면 공유선은 LOW다.
 A의 내부 상태만으로 보드의 Fault 해제를 판정하면 안 된다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

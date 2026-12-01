@@ -31,7 +31,6 @@ SCL과 SDA에 각각 이 Open-Drain 공유선 구조를 적용한다.
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
 
-
 # 3. 동작과 사용
 
 ## 전체 구조
@@ -116,8 +115,6 @@ SCL과 SDA에는 각각 풀업이 연결된다.
 
 그림의 칸은 전송 필드이며 폭은 실제 Clock 개수에 비례하지 않는다. S는 START, Sr은 Repeated START다. 마지막 Data 뒤의 NACK와 STOP는 Controller가 만든다. Register 선택 방식은 장치별 계약을 따른다.
 <!-- visual-operation:end -->
-
-
 
 - 7-bit 주소 `0x50`, 내부 Register 주소 `0x10`을 선택하고 한 바이트를 읽는 장치를 가정한다.
 - **Register 주소의 길이와 동작은 장치가 정의하며 I2C 공통 규칙은 아니다.**
@@ -244,11 +241,16 @@ $$R_{p,max}\approx\frac{t_{r,max}}{0.8473C_b}$$
 - 필요한 데이터 검사는 장치 프로토콜이나 상위 계층에서 추가한다.
 - [[30. Notes/Protocol/SMBus|SMBus]]는 PEC 같은 관리 규칙을 별도로 정의한다.
 
-
 # 4. 예시
 
 주소 0x50의 Register 0x10을 한 바이트 읽는 장치 예에서는 0xA0·0x10을 쓰고 Sr 뒤 0xA1로 방향을 바꾼다.
 Target이 보낸 마지막 데이터에는 Controller가 NACK한 뒤 STOP한다.
+
+<!-- visual-example:start -->
+## 예제를 읽는 순서
+
+여러 바이트를 읽는 경우 마지막 이전의 데이터 뒤에는 ACK, 마지막 데이터 뒤에는 NACK를 둔다. Target은 데이터를 보내는 쪽이고 Controller는 Clock 생성과 수신 종료를 담당한다.
+<!-- visual-example:end -->
 
 ## 파형 복습 순서
 
@@ -257,14 +259,6 @@ Target이 보낸 마지막 데이터에는 Controller가 NACK한 뒤 STOP한다.
 3. Read 마지막 NACK와 오류 NACK를 구분한다.
 4. 긴 LOW가 정상 Clock, Stretching, 동기화, stuck 중 무엇인지 판단한다.
 5. 동시 접근 시 최초로 다른 비트와 패배자의 동작을 확인한다.
-
-
-
-<!-- visual-example:start -->
-## 예제를 읽는 순서
-
-여러 바이트를 읽는 경우 마지막 이전의 데이터 뒤에는 ACK, 마지막 데이터 뒤에는 NACK를 둔다. Target은 데이터를 보내는 쪽이고 Controller는 Clock 생성과 수신 종료를 담당한다.
-<!-- visual-example:end -->
 
 # 5. 헷갈리는 점
 

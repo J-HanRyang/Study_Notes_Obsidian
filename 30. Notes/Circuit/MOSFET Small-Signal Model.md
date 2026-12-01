@@ -22,7 +22,6 @@ MOSFET Small-Signal Model은 DC 동작점 주변의 작은 전압·전류 변화
 그림은 Body effect와 기생 capacitance를 생략한 저주파 포화 모델이다.
 Drain-Source 사이에 g_m·v_gs 종속 전류원과 r_o를 병렬로 두고 Gate DC 입력 전류는 0으로 근사한다.
 
-
 # 3. 동작과 사용
 
 ## 바이어스점 주변의 변화
@@ -32,9 +31,6 @@ Drain-Source 사이에 g_m·v_gs 종속 전류원과 r_o를 병렬로 두고 Gat
 - 장채널 NMOS에서 $V_{GS}>V_{TH}$이고 $V_{DS}≥V_{GS}-V_{TH}$이면 포화 영역이다.
 - 포화 영역에서도 채널 길이 변조로 유효 채널이 짧아져 $V_{DS}$가 커질 때 전류가 조금 증가한다.
 - 이 기울기의 역수가 소신호 출력 저항 $r_o$다.
-
-
-
 
 <!-- visual-operation:start -->
 ## DC 동작점에서 작은 변화만 분리
@@ -50,8 +46,6 @@ gm 항은 Gate 전압 변화의 영향이고 ro 항은 Drain 전압 변화의 �
 
 g_m=2 mS, v_gs=5 mV이면 v_ds 변화의 영향을 제외한 i_d 변화는 10 µA다.
 r_o=100 kΩ이면 v_ds=0.1 V 변화가 추가로 약 1 µA를 만든다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

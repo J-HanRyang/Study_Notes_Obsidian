@@ -31,7 +31,6 @@ SMBus는 I2C 기반 공유선 위에 시스템 관리를 위한 전송 형식·�
 
 위 그림과 함께 byte 순서·상태 전이를 비교한다.
 
-
 # 3. 동작과 사용
 
 ## 뜻과 기준
@@ -91,8 +90,6 @@ Word의 Low Byte가 먼저 전송되어도 각 바이트 안의 비트는 MSB부
 
 PEC를 사용하는 Read Word라면 High Byte 뒤에도 PEC 바이트가 이어지므로 Master의 마지막 NACK 위치가 PEC 뒤로 옮겨간다. 데이터 마지막 바이트와 전송 마지막 바이트를 구분해야 한다.
 <!-- visual-operation:end -->
-
-
 
 ### Write Word
 
@@ -311,27 +308,16 @@ flowchart LR
 - CLK/DAT의 한 비트가 아니라 별도 Suspend 요청선이다.
 - Suspend로 들어가거나 복귀하는 상태 변화와 진행 중인 버스 Transaction의 종료를 구분한다.
 
-
 # 4. 예시
 
 주소 0x2A, Cmd 0x10, Word 0x1234의 Read에서 전송 바이트는 54 10 55 34 12 순이다.
 PEC를 쓰면 0x25를 더 받고 마지막 NACK도 PEC 뒤로 이동한다.
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서
 
 Low Byte=0x34, High Byte=0x12이면 조립한 Word는 0x1234다. PEC 없는 경우 High Byte 뒤 NACK지만 PEC가 붙으면 High Byte 뒤 ACK, PEC 뒤 NACK가 된다.
 <!-- visual-example:end -->
-
-## 복습
-
-1. Read Word에서 주소·명령·데이터마다 송신자와 ACK 주체를 표시한다.
-2. PEC 사용 시 마지막 NACK 위치가 바뀌는 이유를 설명한다.
-3. 한 번의 긴 Clock LOW와 누적 연장 시간을 구분한다.
-4. 같은 주소의 두 Slave와 ARP 응답 중재를 구분한다.
-5. Host가 항상 현재 Master는 아닌 이유를 Host Notify로 설명한다.
-
 
 <!-- visual-worked:start -->
 ## 마지막 바이트를 기준으로 ACK 읽기
@@ -340,6 +326,14 @@ Low Byte=0x34, High Byte=0x12이면 조립한 Word는 0x1234다. PEC 없는 경�
 
 위 그림의 응답자는 모두 Read 데이터를 받는 Master다. PEC가 추가되면 마지막 수신 바이트도 바뀌므로 High Byte 뒤 응답을 그대로 NACK로 두면 PEC 수신을 정상적으로 이어갈 수 없다.
 <!-- visual-worked:end -->
+
+## 복습
+
+1. Read Word에서 주소·명령·데이터마다 송신자와 ACK 주체를 표시한다.
+2. PEC 사용 시 마지막 NACK 위치가 바뀌는 이유를 설명한다.
+3. 한 번의 긴 Clock LOW와 누적 연장 시간을 구분한다.
+4. 같은 주소의 두 Slave와 ARP 응답 중재를 구분한다.
+5. Host가 항상 현재 Master는 아닌 이유를 Host Notify로 설명한다.
 
 # 5. 헷갈리는 점
 

@@ -22,15 +22,11 @@ cssclasses:
 앞의 8개 Clock은 송신자가 Data를 보내고 9번째는 수신자가 응답한다.
 Read 데이터에서는 Target이 송신자이고 Controller가 ACK를 보낸다.
 
-
 # 3. 동작과 사용
 
 - 바이트를 보낸 쪽은 응답 구간에서 SDA 구동을 해제한다.
 - 주소와 Write 데이터에서는 보통 Target이 ACK를 보낸다.
 - Read 데이터에서는 Controller가 다음 바이트를 받겠다는 뜻으로 ACK를 보낸다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 9번째 Clock의 구동자는 수신자
@@ -47,8 +43,6 @@ Read에서는 Target이 데이터를 보내지만 Clock은 Controller가 만든�
 Target 주소와 Write 데이터의 ACK는 Target이, Read 중간 바이트의 ACK는 Controller가 보낸다.
 
 - Controller가 Target 주소를 보낸 뒤 해당 Target이 응답하면 9번째 Clock의 SDA가 LOW가 된다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

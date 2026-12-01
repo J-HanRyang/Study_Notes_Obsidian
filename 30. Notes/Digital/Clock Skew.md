@@ -22,7 +22,6 @@ Clock Skew는 같은 기준 클록 에지가 서로 다른 Register에 도착하
 Launch FF의 출발 시각과 Capture FF의 수신 시각을 구분한다.
 이 노트는 skew=t_capture−t_launch 부호를 사용한다.
 
-
 # 3. 동작과 사용
 
 ## 정의와 부호
@@ -35,9 +34,6 @@ Launch FF의 출발 시각과 Capture FF의 수신 시각을 구분한다.
 - 같은 클록의 한 주기 경로에서 setup slack에는 skew를 더하고 hold slack에서는 skew를 뺀다.
 - 수신 클록이 늦으면 다음 캡처 에지까지 시간이 늘고 기존 데이터를 유지해야 하는 구간도 늦게 끝난다.
 - 수신 클록이 일찍 오면 setup 여유는 줄고 hold 여유는 늘어난다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 수신 클록이 늦게 도착하는 양의 Skew
@@ -59,8 +55,6 @@ Capture clock이 0.2 ns 늦으면 이 부호 정의에서 skew=+0.2 ns다.
 - 최소 데이터 지연 0.25 ns, hold 요구 0.10 ns에서 skew가 0이면 slack은 +0.15 ns다.
 - 수신 클록이 0.20 ns 늦으면 hold slack은 `0.25 − 0.10 − 0.20 = −0.05 ns`다.
 - 파형에서 출발 에지, 새 데이터의 최초 도착, 수신 에지 뒤 hold 종료 시점을 차례로 표시하면 부호를 검산할 수 있다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

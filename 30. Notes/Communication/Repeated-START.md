@@ -22,13 +22,9 @@ Repeated START는 STOP으로 버스를 놓지 않고 다시 START 조건을 만�
 명령·포인터를 Write한 뒤 Sr와 Read 주소를 보내는 결합 전송을 표시했다.
 Sr 뒤에는 주소와 R/W를 다시 보낸다.
 
-
 # 3. 동작과 사용
 
 - 버스 점유를 이어가면서 주소나 읽기·쓰기 방향을 다시 지정한다.
-
-
-
 
 <!-- visual-operation:start -->
 ## STOP 없이 방향을 바꾸는 Register Read
@@ -46,8 +42,6 @@ EEPROM의 Register 포인터를 지정한 다음 Sr로 방향을 바꾸어 데�
 포인터 길이와 STOP 허용 여부는 장치 명세가 정한다.
 
 - Register 선택 Write 뒤 Sr, Read 주소를 보내 데이터를 읽는다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

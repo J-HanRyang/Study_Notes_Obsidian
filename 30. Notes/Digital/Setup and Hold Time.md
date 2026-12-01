@@ -22,7 +22,6 @@ Setup/Hold Time은 FF 입력이 샘플링 에지 전후로 안정되어야 하�
 Setup은 캡처 에지 이전의 안정 구간이고 Hold는 이후의 안정 구간이다.
 최대 경로 지연은 Setup에, 최소 경로 지연은 Hold에 관련된다.
 
-
 # 3. 동작과 사용
 
 ## 샘플링 구간
@@ -38,9 +37,6 @@ Setup은 캡처 에지 이전의 안정 구간이고 Hold는 이후의 안정 �
 - 최소 데이터 지연이 0.25 ns이고 hold 요구가 0.10 ns이면 hold 여유는 0.15 ns다.
 - 클록 주기를 늘리면 setup 여유가 늘지만 같은 에지를 기준으로 계산한 hold 여유는 그대로다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 한 샘플링 Edge 앞뒤의 안정 구간
 
@@ -54,8 +50,6 @@ Setup은 보통 다음 에지까지의 최대 데이터 지연, Hold는 현재 �
 # 4. 예시
 
 최소 t_CQ+t_path=0.25 ns, t_hold=0.10 ns, skew=0이면 Hold Slack=0.15 ns다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

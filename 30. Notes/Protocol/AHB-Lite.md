@@ -23,7 +23,6 @@ Cycle 2에서는 주소 B와 데이터 A가 함께 보인다.
 데이터 단계의 Slave 선택은 현재 보이는 주소 B가 아니라 앞서 수락된 주소 A에 대응해야 한다.
 그림은 Wait 없는 경우이며 HREADY=0이면 현재 데이터 완료와 다음 주소 수락이 함께 늦어진다.
 
-
 # 3. 동작과 사용
 
 ## 주요 신호
@@ -65,8 +64,6 @@ C1 끝의 HREADY=1에서 주소 A가 수락되고 C2부터 A의 데이터 단계
 C5의 데이터는 현재 주소 핀에 보이는 IDLE이 아니라 앞서 수락된 B에 대응한다. 완료 행은 유효한 데이터 단계의 완료 사건만 표시한다. 각 칸은 한 Clock 구간이고 판단 시점은 칸 끝의 Edge다.
 <!-- visual-operation:end -->
 
-
-
 - A 주소가 수락되면 다음 Cycle은 A 데이터 단계다.
 - 그 Cycle에 Master는 다음 B 주소를 제시할 수 있다.
 - HREADY=0이면 A는 미완료이고 B도 아직 수락되지 않는다.
@@ -93,15 +90,12 @@ OKAY에 Wait를 넣는 것과 2-Cycle ERROR를 구분한다.
 이미 Pipeline에 제시된 다음 요청을 처리하는 Master의 취소·전환 규칙도 함께 확인한다.
 AHB-Lite에는 원래 다중 Master AHB의 SPLIT·RETRY 응답을 가져오지 않는다.
 
-
 # 4. 예시
 
 4-byte INCR4가 0x20에서 시작하면 주소는 0x20·0x24·0x28·0x2C다.
 첫 beat는 NONSEQ, 뒤의 유효 beat는 SEQ다.
 두 번째 beat에서 HREADY가 한 Cycle LOW이면 그 beat의 완료와 다음 주소 수락이 한 Cycle 늦어진다.
 Scoreboard는 현재 HADDR과 HWDATA를 곧바로 짝짓지 않고 수락한 주소를 데이터 단계까지 보관한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

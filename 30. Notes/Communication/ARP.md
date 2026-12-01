@@ -22,14 +22,10 @@ ARP는 지원하는 SMBus 장치를 UDID로 식별하고 통신 주소를 할당
 Prepare 뒤 Get UDID의 응답 중재로 하나를 식별하고 해당 UDID를 지정해 주소를 할당한다.
 대상 상태에 따라 반복하며 장치가 새 주소로 접근되는지 확인한다.
 
-
 # 3. 동작과 사용
 
 - UDID 응답 중재로 장치를 식별한 뒤 UDID를 지정해 주소를 할당한다.
 - ARP 과정에서는 PEC가 필수다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 주소 충돌을 장치 식별로 풀기
@@ -46,8 +42,6 @@ ARP는 SMBus 장치의 주소를 관리하는 절차다. 같은 기본 주소를
 주소가 아직 정해지지 않은 ARP 지원 장치 두 개를 차례로 식별해 각각 다른 사용 가능한 주소를 할당한다.
 
 - Prepare to ARP → Get UDID → Assign Address를 반복한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

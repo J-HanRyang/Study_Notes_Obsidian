@@ -22,14 +22,10 @@ I2C Bus Busy는 START 이후 STOP까지 버스가 사용 중인 상태를 뜻한
 전송 중에도 SCL과 SDA가 동시에 HIGH일 수 있다.
 Idle 여부는 두 선의 순간값뿐 아니라 START·STOP 이력과 적용 규격의 시간 조건으로 판단한다.
 
-
 # 3. 동작과 사용
 
 - I2C에서는 START와 STOP의 이력을 함께 보고 버스 사용 상태를 판단한다.
 - 신호선이 순간적으로 HIGH라고 해서 즉시 빈 버스가 되는 것은 아니다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 현재 두 핀 값보다 먼저 경계를 본다
@@ -46,8 +42,6 @@ Repeated START는 STOP 없이 다음 주소 단계로 넘어간다. 한 거래�
 데이터 1의 SCL HIGH 구간을 빈 버스로 착각해 새 START를 만들면 진행 중 전송을 훼손한다.
 
 - Repeated START 전의 HIGH 구간은 이전 전송이 끝났음을 뜻하지 않는다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

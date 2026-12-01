@@ -25,7 +25,6 @@ NOR는 OR 결과를 반전하며 모든 입력이 LOW일 때만 HIGH를 출력�
 2입력 CMOS NOR의 위쪽 PMOS는 직렬이고 아래쪽 NMOS는 병렬이다.
 입력 하나만 HIGH여도 출력에서 GND로 가는 경로가 생긴다.
 
-
 # 3. 동작과 사용
 
 ## CMOS 구조
@@ -34,9 +33,6 @@ NOR는 OR 결과를 반전하며 모든 입력이 LOW일 때만 HIGH를 출력�
 - Pull-up의 PMOS 두 개는 직렬로 연결하여 두 입력이 모두 LOW일 때 VDD 경로를 만든다.
 - 예를 들어 A=1, B=0이면 NMOS A가 켜져 출력이 LOW가 되고 PMOS A가 꺼져 충전 경로가 끊긴다.
 - 3입력 NOR는 NMOS 세 개를 병렬로 연결하고 PMOS 세 개를 직렬로 연결한다.
-
-
-
 
 <!-- visual-operation:start -->
 ## NOR: 어느 NMOS 하나만 ON이어도 방전
@@ -62,8 +58,6 @@ NOR는 NAND와 반대로 NMOS가 병렬, PMOS가 직렬이다. 입력 하나가 
 - 출력이 올라갈 때 켜진 PMOS들을 직렬로 지나므로 같은 크기의 단일 PMOS 경로보다 등가 저항이 커질 수 있다.
 - 실제 상승 지연은 PMOS 크기와 출력 부하의 영향도 받는다.
 - 3입력 NOR에서 입력 하나만 HIGH여도 출력이 방전되는 이유를 전류 경로로 설명해 본다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

@@ -22,14 +22,10 @@ PEC는 SMBus 전송 바이트들로 CRC-8을 계산해 붙이는 Packet Error Co
 주소 바이트와 Cmd·데이터는 계산에 들어가고 START·STOP·ACK 비트는 제외된다.
 결합 Read는 Sr 뒤 Read 주소까지 포함해 누적한다.
 
-
 # 3. 동작과 사용
 
 - 주소/RW를 포함한 전송 바이트에 다항식 0x07을 적용한다.
 - START/STOP·ACK 비트는 계산에서 제외한다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 전송 바이트열에서 CRC 바이트를 계산
@@ -46,8 +42,6 @@ PEC는 데이터 바이트를 더한 단순 합계가 아니라 SMBus의 CRC-8 �
 입력 바이트 54 10 55 34 12에 다항식 0x07, 초기값 0, 비반사, 최종 XOR 0을 적용하면 PEC=0x25다.
 
 - Read Word에 PEC가 있으면 Hi에도 ACK하고 PEC를 받은 뒤 마지막 NACK한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

@@ -22,7 +22,6 @@ Comparator는 두 입력 전압의 크기를 비교해 HIGH 또는 LOW 판정으
 + 입력에 Vin, − 입력에 Vref를 넣은 비반전 비교기다.
 Vin>Vref이면 HIGH, Vin<Vref이면 LOW로 읽는 이상적인 극성을 표시했다.
 
-
 # 3. 동작과 사용
 
 ## 임계값 판정
@@ -30,9 +29,6 @@ Vin>Vref이면 HIGH, Vin<Vref이면 LOW로 읽는 이상적인 극성을 표시�
 - 비교기는 두 입력의 전압 차이 부호에 따라 출력을 전환한다.
 - 입력 오프셋은 실제 전환 전압을 이동시키고 전파 지연은 입력 교차와 출력 전환 사이에 시간차를 만든다.
 - 윈도 비교기는 상한과 하한을 각각 비교해 전압이 허용 범위 안에 있는지 판정한다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 기준 전압을 넘는 순간
@@ -48,8 +44,6 @@ Vin>Vref이면 HIGH, Vin<Vref이면 LOW로 읽는 이상적인 극성을 표시�
 
 Vref=1.2 V일 때 Vin을 1.1 V에서 1.3 V로 올리면 출력은 LOW에서 HIGH로 전환된다.
 실제로는 Offset과 Propagation Delay 때문에 전환점과 시점이 이동한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

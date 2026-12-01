@@ -23,7 +23,6 @@ PMOS Source는 VDD, NMOS Source는 GND에 놓인다.
 두 Gate를 Vin에 함께 연결하고 두 Drain의 접점을 Vout으로 사용한다.
 C_L은 배선과 다음 단의 입력이 만드는 출력 부하다.
 
-
 # 3. 동작과 사용
 
 ## 뜻과 구조
@@ -46,9 +45,6 @@ C_L은 배선과 다음 단의 입력이 만드는 출력 부하다.
 - 인버터의 스위칭점 $V_M$은 VTC와 $V_{out}=V_{in}$이 만나는 점이다.
 - [[30. Notes/Circuit/Noise Margin|Noise Margin]] 계산에는 입력 판정 한계인 $V_{IL}$과 $V_{IH}$ 및 출력 보장 범위가 필요하다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 입력과 반대가 되는 출력
 
@@ -63,8 +59,6 @@ C_L은 배선과 다음 단의 입력이 만드는 출력 부하다.
 
 Vin=LOW에서는 PMOS가 C_L을 충전하고 Vin=HIGH에서는 NMOS가 방전한다.
 출력이 전환되는 동안에는 부하 충·방전 전류와 두 소자의 순간 동시 도통 전류가 생길 수 있다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

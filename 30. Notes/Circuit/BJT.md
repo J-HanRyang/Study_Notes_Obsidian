@@ -22,7 +22,6 @@ BJT는 Base·Collector·Emitter 세 단자를 사용하며 Base-Emitter 바이�
 그림은 NPN Low-side 스위치다.
 VCC에서 R_C와 Collector를 거쳐 Emitter·GND로 전류가 흐르며 Base에는 R_B로 전류를 제한한다.
 
-
 # 3. 동작과 사용
 
 ## 스위치의 동작 영역
@@ -30,9 +29,6 @@ VCC에서 R_C와 Collector를 거쳐 Emitter·GND로 전류가 흐르며 Base에
 - 베이스 전류가 충분히 작으면 차단 영역에서 컬렉터 전류가 거의 흐르지 않는다.
 - 스위치를 완전히 켤 때는 베이스 전류를 충분히 공급해 포화 영역에서 컬렉터와 이미터 사이 전압을 낮춘다.
 - MOSFET 스위치는 켜졌을 때 트라이오드 영역을 사용하므로 두 소자의 ‘포화’를 같은 뜻으로 읽으면 안 된다.
-
-
-
 
 <!-- visual-operation:start -->
 ## NPN 스위치: 입력에서 출력까지
@@ -49,8 +45,6 @@ VCC에서 R_C와 Collector를 거쳐 Emitter·GND로 전류가 흐르며 Base에
 VCC=5 V, R_C=1 kΩ, 포화 시 V_CE=0.2 V로 가정하면 I_C≈4.8 mA다.
 강제 β를 10으로 잡는 예에서는 I_B≈0.48 mA를 공급하고, 입력 3.3 V와 V_BE=0.7 V를 가정하면 R_B≈5.4 kΩ다.
 실제 저항은 데이터시트의 포화 조건과 입력 구동 능력으로 정한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

@@ -22,7 +22,6 @@ DrMOS는 Gate Driver와 High-side·Low-side MOSFET을 묶어 동기식 전력단
 PWM은 Driver로 들어가는 제어 입력이며 전력은 Vin에서 두 MOSFET의 중간 SW와 L을 통해 출력으로 흐른다.
 High-side와 Low-side의 Gate는 Driver의 별도 경로로 구동된다.
 
-
 # 3. 동작과 사용
 
 ## 뜻과 위치
@@ -53,8 +52,6 @@ DrMOS는 High-side·Low-side MOSFET과 이를 구동하는 Driver를 묶은 전�
 두 MOSFET이 동시에 켜지면 입력에서 GND로 Shoot-through 전류가 흐를 수 있다. Dead Time 동안의 바디 다이오드 도통과 손실도 있어 Dead Time은 무조건 길게 잡는 값이 아니다. Tri-state·보호 동작은 제품별로 확인한다.
 <!-- visual-operation:end -->
 
-
-
 - PWM 입력은 스위칭 의도이고 실제 High-side·Low-side Gate 출력은 Driver 내부 지연을 거쳐 만들어진다.
 - 두 MOSFET이 동시에 켜지면 입력 전원에서 GND로 큰 전류가 흐르는 Shoot-through가 생길 수 있다.
 - Driver는 전환할 때 양쪽 Gate가 꺼진 Dead Time을 두어 동시 도통을 피한다.
@@ -83,13 +80,10 @@ DrMOS는 High-side·Low-side MOSFET과 이를 구동하는 Driver를 묶은 전�
 - PWM 변경과 Fault가 겹칠 때 어느 경로가 우선하는지 명세에 맞춰 확인한다.
 - Phase별 Fault 보고와 전체 Rail 보호 상태를 혼동하지 않는다.
 
-
 # 4. 예시
 
 High-side ON에서 i_L이 증가하고 Low-side ON에서 감소하는 동기식 Buck 한 Phase를 생각한다.
 두 Gate 사이 Dead Time에는 Body diode가 전류를 이어받을 수 있다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

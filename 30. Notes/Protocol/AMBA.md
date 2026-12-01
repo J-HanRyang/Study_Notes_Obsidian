@@ -32,7 +32,6 @@ Bridge는 상위 버스 전송을 APB의 SETUP·ACCESS로 바꾸고 주소에 �
 CPU와 DMA가 서로 다른 Slave를 접근하는 경우와 같은 Slave를 두고 경쟁하는 경우를 나누어 본다.
 별도 경로의 병렬 처리 가능 여부는 Interconnect 구현과 Slave의 수락 능력에 달려 있다.
 
-
 # 3. 동작과 사용
 
 ## 왜 여러 종류가 필요한가
@@ -72,9 +71,6 @@ AHB-Lite는 한 버스 구간에서 단일 Master를 가정하지만 여러 Mast
 - Register의 Reset 값, RW·RO·W1C 속성, 예약 주소와 IRQ 부작용은 주변장치 명세다.
 - 버스가 정상 완료됐다는 사실과 주변장치 기능이 올바르다는 사실을 나누어 검증한다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 고속 경로와 제어 Register 경로
 
@@ -89,8 +85,6 @@ Bridge는 주소만 전달하는 전선이 아니라 양쪽 프로토콜의 단�
 
 CPU가 GPIO 출력값을 1로 쓰는 예에서는 상위 요청, Bridge의 APB 전송, GPIO Register 갱신, 실제 출력 핀 변화를 차례로 연결한다.
 APB Monitor는 완료된 Write를 관찰하고 Scoreboard는 허용된 Register 속성에 따라 기대값을 갱신한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

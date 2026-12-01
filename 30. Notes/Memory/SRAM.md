@@ -27,7 +27,6 @@ SRAM은 전원이 유지되는 동안 재생 피드백으로 비트를 저장하
 WL이 켜지면 BL·BLbar를 통해 읽고 쓸 수 있다.
 인버터 각각이 2개의 MOSFET이므로 전체 6T다.
 
-
 # 3. 동작과 사용
 
 ## DRAM과 구분
@@ -61,9 +60,6 @@ WL이 켜지면 BL·BLbar를 통해 읽고 쓸 수 있다.
 - 두 포트가 있다면 포트별 우선순위와 Collision 정책을 확인한다.
 - Scoreboard의 기대값은 선택된 Collision 정책에 맞춰 만든다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 주소와 제어 조건을 함께 확인
 
@@ -78,7 +74,6 @@ SRAM 셀은 전원이 유지되는 동안 교차 결합 인버터의 상태를 �
 
 32-bit Word 메모리에서 Byte Enable=0001로 쓰면 허용된 주소·극성 조건에서 하위 8비트만 갱신한다.
 
-
 <!-- visual-example:start -->
 ## 예제를 읽는 순서
 
@@ -90,7 +85,6 @@ Byte Mask가 있는 32-bit SRAM에서 한 Byte만 쓰면 나머지 세 Byte는 �
 - SRAM에 Refresh가 필요하지 않은 이유는 무엇인가?
 - Byte Address를 Word Address로 바꿀 때 하위 비트는 어떻게 처리되는가?
 - Read-During-Write 결과가 예상과 다르면 먼저 어떤 명세를 확인해야 하는가?
-
 
 # 5. 헷갈리는 점
 

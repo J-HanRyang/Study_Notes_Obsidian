@@ -22,14 +22,10 @@ cssclasses:
 ACK와 NACK는 같은 9번째 Clock에서 SDA 수준으로 구분한다.
 HIGH는 Push-Pull 구동이 아니라 풀업과 출력 해제의 결과다.
 
-
 # 3. 동작과 사용
 
 - 주소·Write 데이터 뒤의 NACK는 응답 대상이나 수용 조건을 확인해야 하는 신호다.
 - Read의 마지막 바이트 뒤에는 Controller가 더 읽지 않겠다는 뜻으로 NACK를 보낸다.
-
-
-
 
 <!-- visual-operation:start -->
 ## NACK는 위치에 따라 의미가 다르다
@@ -46,8 +42,6 @@ Read의 마지막 바이트에서 Controller가 NACK를 보내는 것은 더 읽
 1바이트 Read의 마지막 데이터 뒤 Controller가 NACK한 다음 STOP하면 정상 종료다.
 
 - Controller가 Read의 마지막 데이터 바이트를 받은 뒤 NACK를 보내고 STOP을 만든다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

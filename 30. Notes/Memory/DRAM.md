@@ -26,7 +26,6 @@ DRAM은 접근 트랜지스터와 저장 capacitance의 전하로 비트를 표�
 1T1C Cell에서 WL이 접근 트랜지스터를 켜면 BL과 저장 노드가 연결된다.
 작은 저장 전하 변화는 Sense amplifier가 증폭하고 읽은 뒤 복원한다.
 
-
 # 3. 동작과 사용
 
 ## SRAM과 구분
@@ -58,9 +57,6 @@ DRAM은 접근 트랜지스터와 저장 capacitance의 전하로 비트를 표�
 - Refresh 요구가 일반 접근과 겹칠 때의 중재를 검사한다.
 - 정확한 시간값과 예외는 대상 DRAM 규격 및 Controller 명세에서 가져온다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 활성화한 Row에서 읽고 다시 닫기
 
@@ -76,7 +72,6 @@ DRAM은 접근 트랜지스터와 저장 capacitance의 전하로 비트를 표�
 닫힌 Row의 데이터를 읽을 때 ACTIVATE 뒤 t_RCD를 만족하고 READ한다.
 다른 Row로 넘어가기 위해 PRECHARGE가 필요한 경우 t_RP도 지켜야 한다.
 
-
 <!-- visual-example:start -->
 ## 예제를 읽는 순서
 
@@ -88,7 +83,6 @@ DRAM은 접근 트랜지스터와 저장 capacitance의 전하로 비트를 표�
 - DRAM에 Refresh가 필요한 이유는 무엇인가?
 - Row를 연 뒤 READ까지 기다려야 하는 이유는 무엇인가?
 - Refresh가 밀릴 때 Controller는 어떤 상태를 관찰해야 하는가?
-
 
 # 5. 헷갈리는 점
 

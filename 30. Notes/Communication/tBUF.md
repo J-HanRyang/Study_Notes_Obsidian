@@ -22,14 +22,10 @@ tBUF는 STOP 조건과 다음 START 조건 사이에 요구되는 최소 Bus Fre
 STOP의 SDA 상승부터 다음 START의 SDA 하강까지를 표시한다.
 데이터 중간의 HIGH 구간과 다른 시간 항목이다.
 
-
 # 3. 동작과 사용
 
 - 적용 값은 사용하는 I2C 속도 모드의 규격을 확인한다.
 - Standard-mode와 Fast-mode에 같은 최소값을 무조건 적용하지 않는다.
-
-
-
 
 <!-- visual-operation:start -->
 ## STOP와 다음 START 사이의 버스 여유
@@ -46,8 +42,6 @@ tBUF는 STOP가 끝난 뒤 다음 START까지의 버스 여유 시간이다. 같
 I2C Standard-mode는 최소 4.7 µs, Fast-mode는 1.3 µs, Fast-mode Plus는 0.5 µs다.
 
 - Standard-mode의 tBUF 최소는 4.7 µs이고 Fast-mode의 최소는 1.3 µs다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

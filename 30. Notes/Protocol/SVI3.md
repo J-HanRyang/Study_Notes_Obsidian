@@ -23,7 +23,6 @@ SVI3는 AMD 프로세서가 VR 장치에 전압·전력 상태를 요청하고 T
 명령 경로의 공유 연결과 CPU 방향의 Telemetry 전달 경로를 분리했다.
 장치의 물리적 순서, 논리 주소, 보고 대상과 응답 대상은 각각 구분한다.
 
-
 # 3. 동작과 사용
 
 ## 전원 시스템에서 하는 일
@@ -83,8 +82,6 @@ SVI3는 AMD 프로세서가 VR 장치에 전압·전력 상태를 요청하고 T
 Read 요청을 수락했다는 ACK와 실제 Readback 값을 보고하는 사건은 다르다. 여러 Target이 섞인 Stream은 Target별 성공·실패와 이미 실행된 쓰기의 부작용을 독립적으로 추적한다.
 <!-- visual-operation:end -->
 
-
-
 - Telemetry는 전압·전류·온도 같은 측정 항목과 그 값을 CPU 방향으로 전달한다.
 - Telemetry Index는 보고하는 측정 항목을 구분하는 값이며 내부 SFR 주소와 같은 개념이 아니다.
 - Daisy-chain에서는 값을 만든 장치와 그 값을 다음 단계로 전달하는 장치를 구분한다.
@@ -138,13 +135,10 @@ Read 요청을 수락했다는 ACK와 실제 Readback 값을 보고하는 사건
 - VCC·VDDIO·Reset 순서를 바꾼 시나리오에서는 주소 선택 상태, 수신 비트 Counter, Pending Readback, 목표 Register가 각각 어떻게 초기화되는지 나누어 관찰한다.
 - VID 요청이 반영된 뒤 실제 출력의 Slew와 안정화는 [[30. Notes/Power/VR Controller|VR Controller]] 및 전력단 모델의 검증 범위와 연결한다.
 
-
 # 4. 예시
 
 T5가 Telemetry를 보고하는 동안 T4·T6을 대상으로 명령을 보낸 사례에서는 보고 데이터의 소유자와 ACK에 결과를 반영하는 대상을 따로 기록한다.
 Monitor는 Stream 경계와 패킷 종류를, Scoreboard는 명령별 SFR 부작용과 Readback 요청 상태를 확인한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

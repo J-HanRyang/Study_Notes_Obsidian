@@ -22,13 +22,9 @@ Bus Recovery는 통신 중단이나 고정된 신호선 때문에 진행할 수 
 SDA가 LOW로 고정된 경우와 SCL 자체가 LOW로 고정된 경우를 먼저 나눈다.
 SCL이 실제 HIGH로 올라갈 수 있어야 Clock 기반 Bus Clear를 진행할 수 있다.
 
-
 # 3. 동작과 사용
 
 - SDA stuck LOW이고 SCL을 움직일 수 있으면 최대 9개 Clock의 Bus Clear를 시도할 수 있다.
-
-
-
 
 <!-- visual-operation:start -->
 ## SDA 고착과 SCL 고착을 먼저 구분
@@ -45,8 +41,6 @@ SCL이 실제 HIGH로 올라갈 수 있어야 Clock 기반 Bus Clear를 진행�
 Controller Reset으로 Target이 바이트 중간에 남았을 때 최대 9 Clock을 제공해 응답 경계로 진행하도록 시도한다.
 
 - Controller Reset 뒤 Target이 데이터 0을 유지하면 Clock을 제공해 바이트·ACK 진행을 유도한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

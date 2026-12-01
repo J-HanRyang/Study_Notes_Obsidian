@@ -22,7 +22,6 @@ cssclasses:
 그림은 Main/Sub 사이 요청과 준비 확인을 나눈 개념 모델이다.
 실제 신호 이름·극성·핀 수·SPMI 사용 여부를 확정한 연결도는 아니다.
 
-
 # 3. 동작과 사용
 
 ## 현재 이해한 뜻
@@ -52,9 +51,6 @@ cssclasses:
 - Reset 이후 시퀀스 재시작 조건을 확인한다.
 - 디지털 상태 신호로 확인할 수 있는 범위와 실제 전압 측정이 필요한 범위를 구분한다.
 
-
-
-
 <!-- visual-operation:start -->
 ## Main/Sub PMIC 문맥을 먼저 확인
 
@@ -69,8 +65,6 @@ cssclasses:
 
 Main의 시작 요청 뒤 Sub의 Ready가 확인되어야 다음 Rail을 켜는 구조를 가정한다.
 Sub Fault나 Ready 지연이 있으면 정해진 분기로 이동해야 한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

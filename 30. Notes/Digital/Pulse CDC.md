@@ -22,7 +22,6 @@ Pulse CDC는 다른 클록 도메인으로 짧은 이벤트를 손실·중복 �
 수신 상승 에지 사이에만 존재하는 짧은 Pulse는 관찰되지 않을 수 있다.
 Pulse를 늘리거나 Toggle·Handshake로 사건을 저장한 뒤 수신 도메인에서 복원한다.
 
-
 # 3. 동작과 사용
 
 ## 펄스가 사라지는 예
@@ -38,9 +37,6 @@ Pulse를 늘리거나 Toggle·Handshake로 사건을 저장한 뒤 수신 도메
 - Event latch는 이벤트를 기록해 수신 확인까지 유지하며 clear와 새 이벤트가 겹칠 때의 우선순위가 필요하다.
 - 연속 이벤트 개수가 중요하면 한 비트에 두 이벤트가 합쳐지는 상황을 검증한다.
 
-
-
-
 <!-- visual-operation:start -->
 ## 수신 Edge 사이에서 펄스가 사라지는 예
 
@@ -54,8 +50,6 @@ Pulse를 늘리거나 Toggle·Handshake로 사건을 저장한 뒤 수신 도메
 # 4. 예시
 
 수신 에지가 0·10·20 ns이고 입력 Pulse가 4~7 ns이면 샘플은 모두 LOW다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

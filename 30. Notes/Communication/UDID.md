@@ -22,13 +22,9 @@ UDID는 SMBus ARP에서 장치 식별에 사용하는 128-bit Unique Device Iden
 ARP Master는 UDID를 읽어 통신 주소와 연결한다.
 UDID와 7-bit 주소는 길이·수명·용도가 서로 다르다.
 
-
 # 3. 동작과 사용
 
 - 주소를 배정할 대상을 고르는 데 사용하며 7-bit Slave Address와 역할이 다르다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 장치 식별값과 현재 주소
@@ -45,8 +41,6 @@ UDID는 ARP에서 장치를 구분할 때 사용하는 식별 정보다. 현재 
 주소를 A에서 B로 바꿔도 같은 UDID를 통해 그 장치를 식별하는 관계를 유지할 수 있다.
 
 - Get UDID 응답으로 장치를 식별하고 Assign Address에 해당 UDID를 넣는다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

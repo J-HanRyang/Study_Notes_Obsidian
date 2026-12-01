@@ -22,14 +22,10 @@ Open-Drain은 출력 트랜지스터로 LOW를 구동하고 HIGH는 출력 해�
 두 NMOS의 Drain이 한 선에 연결되어 있다.
 어느 한 소자라도 켜지면 선은 LOW이고 둘 다 꺼져야 R_P를 통해 HIGH로 올라간다.
 
-
 # 3. 동작과 사용
 
 - 출력 해제 시 HIGH는 풀업 경로가 만든다.
 - 공유선은 누군가 LOW를 구동하면 LOW가 된다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 보내려는 값과 실제 BUS를 함께 읽기
@@ -52,8 +48,6 @@ LOW_EN=1은 NMOS를 켜서 선을 GND로 당긴다는 뜻이다. A가 구동을 
 
 - I2C 장치가 데이터 1을 보낼 때 SDA를 놓는다.
 - 다른 장치가 0을 보내면 실제 SDA는 LOW다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

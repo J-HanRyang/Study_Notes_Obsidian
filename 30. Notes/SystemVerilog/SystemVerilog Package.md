@@ -22,7 +22,6 @@ SystemVerilog Package는 공유 타입·상수·함수·클래스 선언을 이�
 Common package의 타입을 Main/Sub package가 함께 참조한다.
 Package 정의를 먼저 컴파일하고 사용자 package·module을 뒤에 컴파일한다.
 
-
 # 3. 동작과 사용
 
 ## 하는 일
@@ -52,8 +51,6 @@ Package 정의를 먼저 컴파일하고 사용자 package·module을 뒤에 컴
 
 import는 선언된 이름을 현재 범위에서 찾게 하고 include는 소스 텍스트를 삽입한다. 같은 클래스 소스를 두 패키지에 각각 넣으면 이름이 같아도 소속이 다른 두 타입이 생긴다.
 <!-- visual-operation:end -->
-
-
 
 - `main_pkg`와 `sub_pkg`가 같은 `common_pkg::cfg_t`를 참조하면 TB가 동일한 타입을 양쪽에 전달할 수 있다.
 - 예제의 TB는 패키지 소속을 직접 적어서 타입과 함수의 출처를 드러낸다.
@@ -129,13 +126,10 @@ endmodule
 - def::ins는 구조체 타입이고 iw는 모듈 인스턴스가 실제로 받는 값이다.
 - 타입을 import하면 선언에서 ins라는 짧은 이름을 쓸 수 있으며 필드는 iw.a로 읽는다.
 
-
 # 4. 예시
 
 common_pkg::cfg_t를 양쪽이 참조하면 같은 타입이다.
 같은 class 소스를 서로 다른 두 package에 include하면 소속이 다른 별도 타입이 된다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

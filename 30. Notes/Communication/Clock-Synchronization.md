@@ -22,14 +22,10 @@ I2C Clock Synchronization은 여러 Controller의 Clock 구동을 실제 공유 
 LOW 구간은 모든 송신자가 해제해야 끝나고 HIGH 구간은 하나라도 LOW를 시작하면 끝난다.
 그림의 해제 의도와 실제 선을 비교하면 동기화의 전기적 근거를 볼 수 있다.
 
-
 # 3. 동작과 사용
 
 - 누군가 LOW를 유지하면 SCL은 LOW다.
 - 모두 해제하면 HIGH가 되고, 누군가 다시 LOW로 끌면 HIGH가 끝난다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 여러 Controller가 만든 SCL의 합성
@@ -47,8 +43,6 @@ LOW 요구가 각각 5 µs·7 µs이면 공유 LOW는 긴 쪽의 영향을 받�
 HIGH 요구가 각각 4 µs·3 µs이면 짧은 쪽이 다음 LOW를 시작할 수 있다.
 
 - 일반적으로 가장 긴 LOW 시간과 가장 짧은 HIGH 시간이 버스 파형에 반영된다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

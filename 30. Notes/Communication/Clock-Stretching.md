@@ -22,13 +22,9 @@ Clock Stretching은 장치가 공유 Clock을 LOW로 유지해 다음 비트 진
 Controller가 SCL 구동을 해제한 시점과 실제 SCL이 HIGH가 된 시점을 구분한다.
 Target의 LOW 유지가 끝나야 HIGH 구간이 시작된다.
 
-
 # 3. 동작과 사용
 
 - Controller가 SCL을 놓아도 실제 선이 HIGH가 될 때까지는 HIGH 구간이 시작되지 않는다.
-
-
-
 
 <!-- visual-operation:start -->
 ## Controller가 놓아도 SCL은 LOW일 수 있다
@@ -45,8 +41,6 @@ Controller는 자기 출력 제어가 아니라 실제 SCL 입력이 HIGH가 되
 Controller가 5 µs에 SCL을 놓아도 Target이 8 µs까지 LOW를 유지하면 실제 상승은 8 µs 이후다.
 
 - Slave가 처리 시간을 확보하려고 SMBCLK LOW를 연장한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

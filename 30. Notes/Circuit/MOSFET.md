@@ -25,7 +25,6 @@ MOSFET은 Gate와 Source 사이 전압으로 Drain-Source 전류를 제어하는
 NMOS의 Drain을 저항을 통해 VDD에 연결하고 Source를 GND에 둔 공통 Source 예다.
 Gate 전압은 GND 기준 절댓값보다 V_GS로 읽고 출력은 Drain에서 관찰한다.
 
-
 # 3. 동작과 사용
 
 ## 켜지는 조건
@@ -35,9 +34,6 @@ Gate 전압은 GND 기준 절댓값보다 V_GS로 읽고 출력은 Drain에서 �
 - NMOS의 Source가 GND에 놓인 인버터에서는 입력 HIGH가 NMOS를 켠다.
 - PMOS의 Source가 VDD에 놓인 인버터에서는 입력 LOW가 PMOS를 켠다.
 - MOSFET은 켜진 상태에서도 유한한 저항을 가지며 저항 근사는 전압과 동작점에 따라 달라진다.
-
-
-
 
 <!-- visual-operation:start -->
 ## 장채널 NMOS의 동작 영역
@@ -59,8 +55,6 @@ V_GS=1.0 V, V_TH=0.4 V이면 Overdrive는 0.6 V다.
 - NMOS의 Gate가 1.0 V이고 Source가 0 V이면 $V_{GS}=1.0\,\mathrm V$다.
 - 같은 NMOS에서 Source가 0.8 V로 올라가면 $V_{GS}=0.2\,\mathrm V$가 된다.
 - 문턱전압을 0.4 V로 단순화하면 첫 상태는 켜지고 두 번째 상태는 꺼진다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서

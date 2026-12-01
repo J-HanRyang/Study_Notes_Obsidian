@@ -23,7 +23,6 @@ APB는 주변장치 Register의 읽기·쓰기를 SETUP과 ACCESS 두 단계로 
 SETUP에서 PSEL=1·PENABLE=0, ACCESS에서 PENABLE=1이다.
 그림은 ACCESS 첫 Cycle에 PREADY=0이라 기다리고 다음 ACCESS 끝 상승 Edge에서 한 번 완료되는 Write다.
 
-
 # 3. 동작과 사용
 
 ## 어디에 쓰는가
@@ -59,8 +58,6 @@ SETUP에서 PSEL=1·PENABLE=0, ACCESS에서 PENABLE=1이다.
 
 대기 동안 주소·제어와 Write 데이터는 유지한다. 연속 전송도 새 SETUP 단계를 거치므로 PENABLE을 계속 HIGH로 두고 주소만 바꾸는 방식으로 처리할 수 없다.
 <!-- visual-operation:end -->
-
-
 
 | 단계 | PSEL | PENABLE | 다음 단계 |
 |---|---|---|---|
@@ -101,14 +98,11 @@ PSTRB는 byte lane을 선택하며 유효 주소 검사, Register 접근 권한,
 - 버스 오류 응답만으로 내부 Register가 반드시 이전 값으로 Rollback됐다고 가정하지 않는다.
 - VIP의 Protocol 검사와 Register 모델의 기능 검사는 역할이 다르다.
 
-
 # 4. 예시
 
 32-bit RW Register가 0x1122_3344이고 PWDATA=0xAABB_CCDD, PSTRB=0010이면 완료 후 기대값은 0x1122_CC44다.
 ACCESS 첫 Cycle의 PREADY=0이면 갱신을 완료로 집계하지 않고 PREADY=1인 완료 Edge에 한 번 반영한다.
 Write 후 Read에서 PRDATA를 완료 Edge에 읽어 기대값과 비교한다.
-
-
 
 <!-- visual-example:start -->
 ## 예제를 읽는 순서
