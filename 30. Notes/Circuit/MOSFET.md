@@ -11,7 +11,6 @@ cssclasses:
 
 MOSFET은 Gate와 Source 사이 전압으로 Drain-Source 전류를 제어하는 전계효과 트랜지스터다.
 
-- MOSFET은 Gate 전압으로 Source와 Drain 사이의 전류를 제어하는 트랜지스터다.
 - CMOS 디지털 회로에서는 Enhancement NMOS와 PMOS를 스위치처럼 근사해 전류 경로를 읽을 수 있다.
 
 # 2. 구조와 그림

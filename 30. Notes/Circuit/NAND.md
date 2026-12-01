@@ -11,8 +11,7 @@ cssclasses:
 
 NAND는 AND 결과를 반전하며 모든 입력이 HIGH일 때만 LOW를 출력하는 논리 게이트다.
 
-- NAND는 AND 결과를 반전한 논리 게이트다.
-- 2입력 NAND의 출력은 $Y=\overline{AB}$이며 두 입력이 모두 HIGH일 때만 LOW다.
+- 2입력 NAND의 출력은 $Y=\overline{AB}$다.
 
 # 2. 구조와 그림
 

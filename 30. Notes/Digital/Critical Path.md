@@ -11,7 +11,6 @@ cssclasses:
 
 Critical Path는 주어진 타이밍 제약에서 Slack이 가장 작은 경로다.
 
-- Critical Path는 지정된 타이밍 조건에서 여유가 가장 작은 경로다.
 - 같은 클록 조건의 단순한 레지스터 간 예제에서는 총 Setup 요구 시간이 가장 긴 경로가 클록 주기를 제한한다.
 - 레지스터 간 경로는 `Launch Register → 조합논리와 배선 → Capture Register` 순서로 읽는다.
 

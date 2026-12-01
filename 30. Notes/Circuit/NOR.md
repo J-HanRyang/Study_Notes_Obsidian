@@ -11,8 +11,7 @@ cssclasses:
 
 NOR는 OR 결과를 반전하며 모든 입력이 LOW일 때만 HIGH를 출력하는 논리 게이트다.
 
-- NOR는 OR 결과를 반전한 논리 게이트다.
-- 2입력 NOR의 출력은 $Y=\overline{A+B}$이며 두 입력이 모두 LOW일 때만 HIGH다.
+- 2입력 NOR의 출력은 $Y=\overline{A+B}$다.
 
 # 2. 구조와 그림
 
